@@ -868,8 +868,12 @@ noncomputable def witnessGridSeq : GridSequence (Fin 1) where
     have hdpos : 0 < 1 / ((n : ℝ) + 2) := by positivity
     have hdle : 1 / ((n : ℝ) + 2) ≤ 1 / 2 :=
       one_div_le_one_div_of_le (by norm_num) (by have h : (0 : ℝ) ≤ n := Nat.cast_nonneg n; linarith)
-    fin_cases g <;>
-      simp only [witnessGridAt, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] <;>
+    fin_cases g
+    · show (0 : ℝ) ≤ 1 / 2 - 1 / ((n : ℝ) + 2) ∧
+        1 / 2 - 1 / ((n : ℝ) + 2) ≤ 2
+      constructor <;> linarith
+    · show (0 : ℝ) ≤ 1 / 2 + 1 / ((n : ℝ) + 2) ∧
+        1 / 2 + 1 / ((n : ℝ) + 2) ≤ 2
       constructor <;> linarith
   mesh_le := fun n a => witness_mesh n a
   eps_nonneg := fun n =>

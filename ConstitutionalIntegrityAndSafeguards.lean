@@ -682,7 +682,7 @@ theorem integrity_boundaries :
 safeguard floor and at the bottom of the lock interval for
 floor `1 / 4`; vote cap `1 / 8`, below every holder's share so
 the identity leg is non-degenerate. -/
-def integrityWitnessConstitution :
+noncomputable def integrityWitnessConstitution :
     ComputeConstitutionalAmendments.Constitution where
   lo := 0
   quota := 1 / 2
@@ -700,7 +700,7 @@ open and closed regimes, agenda always proposing closure —
 closure is proposed at every date and the floor still holds,
 because the closed regime was filtered out of the safeguarded
 menu. -/
-def integrityWitnessMenu :
+noncomputable def integrityWitnessMenu :
     GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 4) where
   constitutions := {integrityWitnessConstitution}
   accessRegimes :=
@@ -720,7 +720,7 @@ separated powers with nonempty evidence), equal shares `1 / 4`
 maintained at every date, floor `1 / 4`, identity cost `1` at
 weight value `1` — above the deterrence threshold `1 / 8` for
 holder `2` splitting over two identities. -/
-def integrityWitnessPackage : IntegrityPackage (Fin 4) where
+noncomputable def integrityWitnessPackage : IntegrityPackage (Fin 4) where
   menu := integrityWitnessMenu
   safeguards := ConstitutionalSafeguards.witnessSafeguards
   constitution := integrityWitnessConstitution
@@ -878,16 +878,19 @@ theorem constitutional_integrity_witness :
         integrityWitnessPackage.weightValue
         (-(((2 : ℝ) - 1) * integrityWitnessPackage.identityCost))
         ≤ 0 := by
-    rw [hhead.2.2.2.2]
-    show (1 : ℝ) * (1 / 4 - 1 / 8) / ((2 : ℝ) - 1) ≤ 1
-    norm_num
+    have hthr := hhead.2.2.2.2.mpr (by
+      norm_num [integrityWitnessPackage,
+        integrityWitnessConstitution,
+        ConstitutionalSafeguards.witnessShares])
+    simpa using hthr
   have hclosed_out : ConstitutionalSafeguards.witnessClosed ∉
       (ConstitutionalSafeguards.safeguardedMenu
         integrityWitnessPackage.menu
         integrityWitnessPackage.safeguards).accessRegimes :=
     integrity_closure_excluded integrityWitnessPackage
       ConstitutionalSafeguards.witnessClosed {0, 1} 2
-      ⟨le_refl _, le_refl _⟩ (by decide) (by decide)
+      ⟨le_refl _, le_refl _⟩
+      (Finset.mem_singleton_self 2) (by decide)
   have hsybil : ∃ n : ℕ, 1 < n ∧
       (∑ j : Fin n,
         min (DynamicOwnershipVoteCaps.splitHolding

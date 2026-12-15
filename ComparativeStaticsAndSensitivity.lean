@@ -811,11 +811,6 @@ theorem recognised_threshold (psi V c : ℝ) (hV : 0 < V) :
     (c ≤ recognisedValue psi V) ↔ (c / V ≤ psi) := by
   unfold recognisedValue
   rw [div_le_iff₀ hV]
-  constructor
-  · intro h
-    linarith [h]
-  · intro h
-    linarith [h]
 #print axioms ComparativeStaticsAndSensitivity.recognised_threshold
 
 /-- **NEGATIVE: the levy static has no regime-free sign.** At two holders, raising `tau` from `0` to
@@ -932,7 +927,7 @@ theorem headline_statics (par : Params)
 /-- The witness parameter tuple: `alpha = gammaC = theta = beta = lam = 1 / 2`, `prodA = holders =
 sigma = 2`, `delta = tau = 1 / 4`, `price = 1`, `outputY = 4`, `gammaI = 1`, `psi = 3 / 4`. Note
 `theta = gammaC`, so required expenditure sits exactly at the closure threshold. -/
-def witnessParams : Params where
+noncomputable def witnessParams : Params where
   alpha := 1 / 2
   prodA := 2
   beta := 1 / 2
@@ -992,9 +987,7 @@ theorem witness_1358 :
     rw [hk, hsqrt]
     norm_num
   · unfold FirmOptimalComputeDemand.Cstar FirmOptimalComputeDemand.base
-    rw [show (1 : ℝ) / 2 * (2 * (1 : ℝ) ^ ((1 : ℝ) / 2) *
-          (1 : ℝ) ^ (1 - 1 / 2 - 1 / 2)) / 1 = 1 by
-        norm_num [Real.one_rpow], Real.one_rpow]
+    norm_num [Real.one_rpow]
   · exact (headline_statics witnessParams
       (by norm_num [witnessParams]) (by norm_num [witnessParams])
       (by norm_num [witnessParams]) (by norm_num [witnessParams])
