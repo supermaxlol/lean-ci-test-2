@@ -449,7 +449,6 @@ theorem levy_financed_stabilisation (c : StabilisationSystem) :
     exact mul_le_mul_of_nonneg_left hle hrate
   · intro gap hbase
     rw [div_le_iff₀ hbase]
-    constructor <;> intro h <;> linarith [mul_comm c.levyRate c.levyBase]
   · intro gap rate hbase hrate
     rw [div_le_iff₀ hbase] at hrate
     linarith [mul_comm rate c.levyBase]
@@ -784,7 +783,8 @@ theorem debt_independent_macroeconomic_stabilisation
   · intro hcover
     exact ⟨hstab.1 hcover, hstab.2.1 hcover⟩
   · intro hface
-    exact (hstab.2.2.2.2.2.2.1 hface).1
+    exact ⟨(hstab.2.2.2.2.2.2.1 hface).1,
+      (hstab.2.2.2.2.2.2.1 hface).2.1⟩
   · intro income₁ income₂ hfall hrate0 hrate1
     exact (hauto.2.2.1 income₁ income₂ hfall hrate0 hrate1).1
   · intro h0 h1 hrec

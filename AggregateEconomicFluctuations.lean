@@ -171,6 +171,8 @@ real business cycle.
 
 namespace AggregateEconomicFluctuations
 
+noncomputable section
+
 open scoped BigOperators
 
 /-- The restricted linear fluctuation model. Each field on its own
@@ -584,8 +586,8 @@ theorem consumption_investment_employment
       0 < employmentDeviation m t) ∧
     (0 < m.okunCoefficient → ∀ t : ℕ, 0 < impulse m t →
       unemployment m t < m.naturalUnemployment) := by
-  unfold consumptionDeviation investmentDeviation
-    employmentDeviation unemployment impulse
+  unfold unemployment employmentDeviation consumptionDeviation
+    investmentDeviation impulse
   refine ⟨fun t => rfl,
     fun hresp t ht => mul_pos hresp ht,
     fun hresp t ht => mul_neg_of_pos_of_neg hresp ht,
@@ -641,17 +643,15 @@ theorem consumption_smoothing {m n : MacroFluctuation}
       aggregateResponse m = permanentResponse m) ∧
     (m.handToMouthShare = 0 →
       aggregateResponse m = transitoryResponse m) := by
-  unfold transitoryResponse permanentResponse aggregateResponse
+  unfold aggregateResponse transitoryResponse permanentResponse
   refine ⟨rfl, rfl, fun hβ0 hβ1 hshockpos => by
     nlinarith [hβ0, hβ1, hshockpos,
       mul_pos hβ0 hshockpos], rfl,
     fun hh0 hh1 hle => by
-      unfold transitoryResponse permanentResponse at hle
       constructor <;> nlinarith [hh0, hh1, hle,
         mul_nonneg hh0 (sub_nonneg.mpr hle),
         mul_nonneg (sub_nonneg.mpr hh1) (sub_nonneg.mpr hle)],
     fun hlt hgap => by
-      unfold transitoryResponse at hgap
       rw [hshock, hbeta]
       nlinarith [hlt, hgap,
         mul_pos (sub_pos.mpr hlt) (sub_pos.mpr hgap)],
@@ -968,5 +968,7 @@ theorem witness_concrete :
       Finset.sum_range_succ]
 
 #print axioms AggregateEconomicFluctuations.witness_concrete
+
+end
 
 end AggregateEconomicFluctuations

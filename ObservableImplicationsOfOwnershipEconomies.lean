@@ -587,7 +587,18 @@ theorem prediction_residual_implication (s : ObservableSystem) :
   · unfold predictionResidual residualOf
     constructor <;> intro h <;> linarith
   · exact abs_le
-  · exact lt_abs
+  · constructor
+    · intro h
+      by_contra hcon
+      push_neg at hcon
+      have hle : |predictionResidual s| ≤ s.tolerance := abs_le.mpr ⟨hcon.1, hcon.2⟩
+      linarith
+    · intro h
+      rcases h with h | h
+      · have hle := neg_le_abs (predictionResidual s)
+        linarith
+      · have hle := le_abs_self (predictionResidual s)
+        linarith
   · intro extra
     unfold predictionResidual residualOf
     ring
@@ -774,7 +785,7 @@ theorem scale_and_units_implication (s : ObservableSystem) :
     rw [houtput]
     exact div_zero s.investment
   · intro factor
-    unfold residualOf predictionResidual
+    unfold predictionResidual residualOf
     ring
 
 #print axioms ObservableImplicationsOfOwnershipEconomies.scale_and_units_implication

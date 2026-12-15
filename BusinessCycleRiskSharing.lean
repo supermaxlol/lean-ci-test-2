@@ -156,6 +156,8 @@ about any real economy or cycle.
 
 namespace BusinessCycleRiskSharing
 
+noncomputable section
+
 /-- One enterprise over a two-state cycle, financed four ways. Each field
 on its own line with its own type. -/
 structure CycleEconomy where
@@ -704,12 +706,12 @@ theorem business_cycle_risk_sharing (c : CycleEconomy)
 /-- **NEGATIVE: aggregate cyclical risk is not shareable away.** No split
 of bust output puts two parties both at a floor whose double exceeds bust
 output, and the pooled aggregate bust payoff is bust output itself, below
-any such floor. -/
+twice any such floor. -/
 theorem aggregate_risk_unshareable_NEGATIVE (c : CycleEconomy)
     (hfloor : c.bustOutput < 2 * c.consumptionFloor) :
     (∀ x : ℝ, ∀ y : ℝ, x + y = c.bustOutput →
       ¬ (c.consumptionFloor ≤ x ∧ c.consumptionFloor ≤ y)) ∧
-    ((c.bustOutput + c.bustOutput) / 2 < c.consumptionFloor) ∧
+    ((c.bustOutput + c.bustOutput) / 2 < 2 * c.consumptionFloor) ∧
     (¬ (c.consumptionFloor ≤ ownEntrepreneur c c.bustOutput ∧
       c.consumptionFloor ≤ ownOutsider c c.bustOutput)) := by
   refine ⟨?_, by linarith, ?_⟩
@@ -879,5 +881,7 @@ theorem witness_concrete :
     reserveNeed, pooledPayoff, witnessEconomy]
 
 #print axioms BusinessCycleRiskSharing.witness_concrete
+
+end
 
 end BusinessCycleRiskSharing

@@ -574,7 +574,18 @@ theorem target_and_tolerance_calibration (s : CalibrationSystem) :
   · unfold targetResidual residualOf
     constructor <;> intro h <;> linarith
   · exact abs_le
-  · exact lt_abs
+  · constructor
+    · intro h
+      by_contra hcon
+      push_neg at hcon
+      have hle : |targetResidual s| ≤ s.tolerance := abs_le.mpr ⟨hcon.1, hcon.2⟩
+      linarith
+    · intro h
+      rcases h with h | h
+      · have hle := neg_le_abs (targetResidual s)
+        linarith
+      · have hle := le_abs_self (targetResidual s)
+        linarith
   · intro extra
     unfold targetResidual residualOf momentOf
     ring
