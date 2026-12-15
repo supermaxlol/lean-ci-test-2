@@ -491,8 +491,8 @@ theorem default_and_solvency_thresholds (c : CycleEconomy)
   · unfold debtCreditor
     rcases le_total c.fixedClaim c.bustOutput with h | h
     · rw [min_eq_left h, max_eq_right (by linarith)]
-    · rw [min_eq_right h, max_eq_left (by linarith)]
       ring
+    · rw [min_eq_right h, max_eq_left (by linarith)]
   · constructor
     · intro h
       by_contra hcon
