@@ -108,6 +108,8 @@ claim that concentration of share-weighted welfare is desirable or undesirable, 
 about a real economy.
  -/
 
+noncomputable section
+
 namespace HeterogeneousHouseholdWelfare
 
 open scoped BigOperators
@@ -551,6 +553,7 @@ theorem share_weighted_welfare_concentrates {I : Type*} [Fintype I] [Nonempty I]
 
 #print axioms HeterogeneousHouseholdWelfare.share_weighted_welfare_concentrates
 
+open Classical in
 /-- **The cited heterogeneity legs, whole.** Stage 1178: CRRA demand optimality at the derived
 share, the Euler growth factor, and log-not-generic. Stage 1181: aggregate patience trapped
 between the extreme type weights, equal to a type's patience at the vertex on that type,
