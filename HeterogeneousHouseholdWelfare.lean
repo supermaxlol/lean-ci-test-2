@@ -717,7 +717,6 @@ theorem witness_two_types : witnessTypes.curvature 0 = 1 / 2 ∧ witnessTypes.cu
     rw [Fin.sum_univ_two]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.head_cons]
-    ring
   have hpareto_comp : ParetoDominates witnessUtility
       witnessCompensated witnessBaseline := by
     refine ⟨fun i : Fin 2 => by
@@ -731,9 +730,11 @@ theorem witness_two_types : witnessTypes.curvature 0 = 1 / 2 ∧ witnessTypes.cu
     by norm_num [witnessTypes, witnessPatience],
     by norm_num [witnessTypes, witnessPatience],
     by norm_num [witnessTypes, witnessPatience],
-    by rw [show witnessReform = ![5 / 2, 1 / 2] from rfl, hagg];
+    by
+      rw [show witnessReform = ![5 / 2, 1 / 2] from rfl, hagg]
       norm_num,
-    by rw [show witnessBaseline = ![1, 1] from rfl, hagg];
+    by
+      rw [show witnessBaseline = ![1, 1] from rfl, hagg]
       norm_num,
     by
       have hbase : aggregateWelfare witnessTypes.weight
@@ -750,9 +751,11 @@ theorem witness_two_types : witnessTypes.curvature 0 = 1 / 2 ∧ witnessTypes.cu
         norm_num
       rw [hbase, hreform]
       norm_num,
-    by rw [show witnessReform = ![5 / 2, 1 / 2] from rfl, hwelfare];
+    by
+      rw [show witnessReform = ![5 / 2, 1 / 2] from rfl, hwelfare]
       norm_num,
-    by rw [show witnessBaseline = ![1, 1] from rfl, hwelfare];
+    by
+      rw [show witnessBaseline = ![1, 1] from rfl, hwelfare]
       norm_num,
     by
       rw [show witnessReform = ![5 / 2, 1 / 2] from rfl,
