@@ -250,7 +250,6 @@ theorem ramsey_net_rate_eq (alpha prodA beta delta : ℝ)
   rw [ramsey_gross_eq_inv_beta alpha prodA beta delta
     halpha halpha1 hA hbeta hbeta1 hdelta]
   field_simp [hbeta.ne']
-  ring
 #print axioms BenchmarkEconomicModels.ramsey_net_rate_eq
 
 /-- **The Ramsey net rate is strictly positive** for a discounting holder, `beta < 1`. -/
@@ -1073,7 +1072,7 @@ theorem witness_1359 :
       (fun s => by norm_num) 0 1
       (fun s => by fin_cases s <;> simp <;> norm_num)
       (fun s => by fin_cases s <;> simp <;> norm_num)
-      (by simp; norm_num) (by simp; norm_num)
+      (by simp) (by simp; norm_num)
       (fun _ => 1) (fun _ => 1)
       (fun i => by norm_num) (fun i => by norm_num)
       (fun _ => Real.log)
