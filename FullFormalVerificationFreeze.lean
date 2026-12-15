@@ -674,7 +674,13 @@ theorem interval_missing_card {m f : ℕ} (h : m ≤ f) :
     simp only [intervalEvidence]
     exact Finset.Icc_subset_Icc (le_refl 0) h
   rw [missing_card hsub]
-  simp [intervalEvidence, Nat.card_Icc]
+  have hfrontier :
+      (intervalEvidence m f).frontier.card = f + 1 := by
+    simp [intervalEvidence, Nat.card_Icc]
+  have hmanifest :
+      (intervalEvidence m f).manifest.card = m + 1 := by
+    simp [intervalEvidence, Nat.card_Icc]
+  omega
 
 #print axioms FullFormalVerificationFreeze.interval_missing_card
 
