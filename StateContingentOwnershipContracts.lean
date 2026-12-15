@@ -173,6 +173,8 @@ good as the funded reserve behind it; no number about any
 real economy or contract.
 -/
 
+noncomputable section
+
 namespace StateContingentOwnershipContracts
 
 open scoped BigOperators
@@ -199,7 +201,7 @@ structure OwnershipContract where
 #print axioms StateContingentOwnershipContracts.OwnershipContract
 
 /-- Expected revenue across the two states. -/
-def expectedRevenue (c : OwnershipContract) : ℝ :=
+noncomputable def expectedRevenue (c : OwnershipContract) : ℝ :=
   c.lowProb * c.lowRevenue
     + (1 - c.lowProb) * c.highRevenue
 
@@ -207,40 +209,40 @@ def expectedRevenue (c : OwnershipContract) : ℝ :=
 
 /-- Ownership payoff at realised revenue `x`: the share of
 revenue. -/
-def ownershipPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def ownershipPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   c.ownershipShare * x
 
 #print axioms StateContingentOwnershipContracts.ownershipPayoff
 
 /-- Entrepreneur's residual at revenue `x` under the
 ownership contract. -/
-def residualPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def residualPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   x - ownershipPayoff c x
 
 #print axioms StateContingentOwnershipContracts.residualPayoff
 
 /-- Revenue-share payoff at revenue `x`. -/
-def revenuePayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def revenuePayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   c.revenueShare * x
 
 #print axioms StateContingentOwnershipContracts.revenuePayoff
 
 /-- Profit-share payoff at revenue `x`: the share of profit
 above operating cost, zero at or below cost. -/
-def profitPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def profitPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   c.profitShare * max (x - c.operatingCost) 0
 
 #print axioms StateContingentOwnershipContracts.profitPayoff
 
 /-- Asset-share payoff at asset value `a`. -/
-def assetPayoff (c : OwnershipContract) (a : ℝ) : ℝ :=
+noncomputable def assetPayoff (c : OwnershipContract) (a : ℝ) : ℝ :=
   c.ownershipShare * a
 
 #print axioms StateContingentOwnershipContracts.assetPayoff
 
 /-- Fixed claim actually paid at revenue `x`: the claim
 capped by what the state produced. -/
-def fixedPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def fixedPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   min c.fixedClaim x
 
 #print axioms StateContingentOwnershipContracts.fixedPayoff
@@ -248,35 +250,35 @@ def fixedPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
 /-- Reserve-backed floored payoff at revenue `x`: the
 better of ownership payoff and floor, capped by revenue
 plus funded reserve. -/
-def flooredPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def flooredPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   min (max (ownershipPayoff c x) c.fixedClaim)
     (x + c.reserve)
 
 #print axioms StateContingentOwnershipContracts.flooredPayoff
 
 /-- Capped ownership payoff at revenue `x`. -/
-def cappedPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def cappedPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   min (ownershipPayoff c x) c.capClaim
 
 #print axioms StateContingentOwnershipContracts.cappedPayoff
 
 /-- Blended payoff at revenue `x`: the blend weight on
 ownership, the rest on the fixed claim. -/
-def blendedPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
+noncomputable def blendedPayoff (c : OwnershipContract) (x : ℝ) : ℝ :=
   c.blendWeight * ownershipPayoff c x
     + (1 - c.blendWeight) * fixedPayoff c x
 
 #print axioms StateContingentOwnershipContracts.blendedPayoff
 
 /-- Expected ownership payoff across the two states. -/
-def expectedOwnershipPayoff (c : OwnershipContract) : ℝ :=
+noncomputable def expectedOwnershipPayoff (c : OwnershipContract) : ℝ :=
   c.lowProb * ownershipPayoff c c.lowRevenue
     + (1 - c.lowProb) * ownershipPayoff c c.highRevenue
 
 #print axioms StateContingentOwnershipContracts.expectedOwnershipPayoff
 
 /-- Expected entrepreneur residual across the two states. -/
-def expectedResidualPayoff (c : OwnershipContract) : ℝ :=
+noncomputable def expectedResidualPayoff (c : OwnershipContract) : ℝ :=
   c.lowProb * residualPayoff c c.lowRevenue
     + (1 - c.lowProb) * residualPayoff c c.highRevenue
 
@@ -284,13 +286,13 @@ def expectedResidualPayoff (c : OwnershipContract) : ℝ :=
 
 /-- Break-even ownership share: capital over expected
 revenue. -/
-def breakEvenShare (c : OwnershipContract) : ℝ :=
+noncomputable def breakEvenShare (c : OwnershipContract) : ℝ :=
   c.capital / expectedRevenue c
 
 #print axioms StateContingentOwnershipContracts.breakEvenShare
 
 /-- Investor's payoff spread between high and low states. -/
-def investorSpread (c : OwnershipContract) : ℝ :=
+noncomputable def investorSpread (c : OwnershipContract) : ℝ :=
   ownershipPayoff c c.highRevenue
     - ownershipPayoff c c.lowRevenue
 
@@ -298,7 +300,7 @@ def investorSpread (c : OwnershipContract) : ℝ :=
 
 /-- Entrepreneur's residual spread between high and low
 states. -/
-def entrepreneurSpread (c : OwnershipContract) : ℝ :=
+noncomputable def entrepreneurSpread (c : OwnershipContract) : ℝ :=
   residualPayoff c c.highRevenue
     - residualPayoff c c.lowRevenue
 
@@ -781,8 +783,9 @@ theorem overissuance_and_labels_NEGATIVE
     have h : x < c.ownershipShare * x := by
       have h' := mul_lt_mul_of_pos_right hσ hx
       simpa using h'
-    unfold ownershipPayoff residualPayoff
-    exact ⟨h, by linarith⟩
+    show x < c.ownershipShare * x
+      ∧ x - c.ownershipShare * x < 0
+    exact ⟨h, by linarith [h]⟩
   · intro a b x hab hx
     have h := mul_lt_mul_of_pos_right hab hx
     simpa using h
@@ -908,7 +911,7 @@ low probability `1 / 3`, capital `35`, ownership share
 operating cost `100`, fixed claim and floor `80`, cap
 `40`, reserve `30`, blend weight `1 / 2`, asset values
 `80` and `200`. -/
-def witnessContract : OwnershipContract where
+noncomputable def witnessContract : OwnershipContract where
   lowRevenue := 60
   highRevenue := 180
   lowProb := 1 / 3

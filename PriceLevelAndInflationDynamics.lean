@@ -129,6 +129,8 @@ form or linear adjustment describe real price-setting, or that seigniorage at th
 stated formula is available to any real issuer; and no number about any real
 economy's price level, inflation or money growth. -/
 
+noncomputable section
+
 namespace PriceLevelAndInflationDynamics
 
 /-- A scalar price-level economy: money stock, real output, velocity, money, output and velocity growth
@@ -156,106 +158,106 @@ structure PriceEconomy where
 #print axioms PriceLevelAndInflationDynamics.PriceEconomy
 
 /-- The formed price level: money-market clearing, `moneyStock * velocity / realOutput`. -/
-def priceLevel (e : PriceEconomy) : ℝ := e.moneyStock * e.velocity / e.realOutput
+noncomputable def priceLevel (e : PriceEconomy) : ℝ := e.moneyStock * e.velocity / e.realOutput
 
 #print axioms PriceLevelAndInflationDynamics.priceLevel
 
 /-- Nominal output: price level times real output. -/
-def nominalOutput (e : PriceEconomy) : ℝ := priceLevel e * e.realOutput
+noncomputable def nominalOutput (e : PriceEconomy) : ℝ := priceLevel e * e.realOutput
 
 #print axioms PriceLevelAndInflationDynamics.nominalOutput
 
 /-- Real balances: money stock deflated by the price level. -/
-def realBalances (e : PriceEconomy) : ℝ := e.moneyStock / priceLevel e
+noncomputable def realBalances (e : PriceEconomy) : ℝ := e.moneyStock / priceLevel e
 
 #print axioms PriceLevelAndInflationDynamics.realBalances
 
 /-- Next period's money stock under money growth. -/
-def nextMoneyStock (e : PriceEconomy) : ℝ := e.moneyStock * (1 + e.moneyGrowth)
+noncomputable def nextMoneyStock (e : PriceEconomy) : ℝ := e.moneyStock * (1 + e.moneyGrowth)
 
 #print axioms PriceLevelAndInflationDynamics.nextMoneyStock
 
 /-- Next period's real output under output growth. -/
-def nextRealOutput (e : PriceEconomy) : ℝ := e.realOutput * (1 + e.outputGrowth)
+noncomputable def nextRealOutput (e : PriceEconomy) : ℝ := e.realOutput * (1 + e.outputGrowth)
 
 #print axioms PriceLevelAndInflationDynamics.nextRealOutput
 
 /-- Next period's velocity under velocity growth. -/
-def nextVelocity (e : PriceEconomy) : ℝ := e.velocity * (1 + e.velocityGrowth)
+noncomputable def nextVelocity (e : PriceEconomy) : ℝ := e.velocity * (1 + e.velocityGrowth)
 
 #print axioms PriceLevelAndInflationDynamics.nextVelocity
 
 /-- Next period's formed price level: next money times next velocity over next output. -/
-def nextPriceLevel (e : PriceEconomy) : ℝ :=
+noncomputable def nextPriceLevel (e : PriceEconomy) : ℝ :=
   nextMoneyStock e * nextVelocity e / nextRealOutput e
 
 #print axioms PriceLevelAndInflationDynamics.nextPriceLevel
 
 /-- The inflation factor: money and velocity growth over output growth,
 `(1 + moneyGrowth) * (1 + velocityGrowth) / (1 + outputGrowth)`. -/
-def inflationFactor (e : PriceEconomy) : ℝ :=
+noncomputable def inflationFactor (e : PriceEconomy) : ℝ :=
   (1 + e.moneyGrowth) * (1 + e.velocityGrowth) / (1 + e.outputGrowth)
 
 #print axioms PriceLevelAndInflationDynamics.inflationFactor
 
 /-- The inflation rate: inflation factor less one. -/
-def inflationRate (e : PriceEconomy) : ℝ := inflationFactor e - 1
+noncomputable def inflationRate (e : PriceEconomy) : ℝ := inflationFactor e - 1
 
 #print axioms PriceLevelAndInflationDynamics.inflationRate
 
 /-- Money growth required to hit target inflation given output and velocity growth. -/
-def requiredMoneyGrowth (e : PriceEconomy) : ℝ :=
+noncomputable def requiredMoneyGrowth (e : PriceEconomy) : ℝ :=
   (1 + e.targetInflation) * (1 + e.outputGrowth) / (1 + e.velocityGrowth) - 1
 
 #print axioms PriceLevelAndInflationDynamics.requiredMoneyGrowth
 
 /-- Money stock that forms exactly the anchor price level at current output and velocity. -/
-def anchorMoneyStock (e : PriceEconomy) : ℝ :=
+noncomputable def anchorMoneyStock (e : PriceEconomy) : ℝ :=
   e.anchorPriceLevel * e.realOutput / e.velocity
 
 #print axioms PriceLevelAndInflationDynamics.anchorMoneyStock
 
 /-- Money stock that forms exactly the nominal output target at current velocity. -/
-def nominalAnchorMoneyStock (e : PriceEconomy) : ℝ := e.nominalOutputTarget / e.velocity
+noncomputable def nominalAnchorMoneyStock (e : PriceEconomy) : ℝ := e.nominalOutputTarget / e.velocity
 
 #print axioms PriceLevelAndInflationDynamics.nominalAnchorMoneyStock
 
 /-- One period of adjustment of a price level `P` toward the anchor at the adjustment speed. -/
-def adjustedPrice (e : PriceEconomy) (P : ℝ) : ℝ :=
+noncomputable def adjustedPrice (e : PriceEconomy) (P : ℝ) : ℝ :=
   P + e.adjustmentSpeed * (e.anchorPriceLevel - P)
 
 #print axioms PriceLevelAndInflationDynamics.adjustedPrice
 
 /-- The adjustment path of a price level toward the anchor, period by period. -/
-def pricePath (e : PriceEconomy) (P : ℝ) : ℕ → ℝ
+noncomputable def pricePath (e : PriceEconomy) (P : ℝ) : ℕ → ℝ
   | 0 => P
   | n + 1 => adjustedPrice e (pricePath e P n)
 
 #print axioms PriceLevelAndInflationDynamics.pricePath
 
 /-- Phillips inflation: expected inflation plus slope times output gap less the supply shock. -/
-def phillipsInflation (e : PriceEconomy) : ℝ :=
+noncomputable def phillipsInflation (e : PriceEconomy) : ℝ :=
   e.expectedInflation + e.phillipsSlope * e.outputGap - e.supplyShock
 
 #print axioms PriceLevelAndInflationDynamics.phillipsInflation
 
 /-- Inflation surprise over expectations in the Phillips form. -/
-def inflationSurprise (e : PriceEconomy) : ℝ := phillipsInflation e - e.expectedInflation
+noncomputable def inflationSurprise (e : PriceEconomy) : ℝ := phillipsInflation e - e.expectedInflation
 
 #print axioms PriceLevelAndInflationDynamics.inflationSurprise
 
 /-- Real value of the fixed nominal claim at price level `P`. -/
-def realClaimValue (e : PriceEconomy) (P : ℝ) : ℝ := e.nominalClaim / P
+noncomputable def realClaimValue (e : PriceEconomy) (P : ℝ) : ℝ := e.nominalClaim / P
 
 #print axioms PriceLevelAndInflationDynamics.realClaimValue
 
 /-- Gross real return on a nominal claim paying the nominal rate through inflation. -/
-def grossRealReturn (e : PriceEconomy) : ℝ := (1 + e.nominalRate) / inflationFactor e
+noncomputable def grossRealReturn (e : PriceEconomy) : ℝ := (1 + e.nominalRate) / inflationFactor e
 
 #print axioms PriceLevelAndInflationDynamics.grossRealReturn
 
 /-- Real seigniorage: new money created, valued at next period's price level. -/
-def realSeigniorage (e : PriceEconomy) : ℝ :=
+noncomputable def realSeigniorage (e : PriceEconomy) : ℝ :=
   (nextMoneyStock e - e.moneyStock) / nextPriceLevel e
 
 #print axioms PriceLevelAndInflationDynamics.realSeigniorage
@@ -814,12 +816,11 @@ theorem anchor_conflict_NEGATIVE {e : PriceEconomy} (hM : 0 < e.moneyStock)
   refine ⟨hneg, ?_, ?_⟩
   · intro hboth
     have hrate : inflationRate e = e.anchorPriceLevel / priceLevel e - 1 := by
-      unfold inflationRate inflationFactor
+      unfold inflationRate
       have hnext : nextPriceLevel e = priceLevel e * inflationFactor e := by
         unfold nextPriceLevel nextMoneyStock nextVelocity nextRealOutput priceLevel
           inflationFactor
-        field_simp
-        ring
+        field_simp <;> ring
       rw [hboth.1] at hnext
       have hfac : inflationFactor e = e.anchorPriceLevel / priceLevel e := by
         rw [eq_div_iff (ne_of_gt hP)]
@@ -831,8 +832,7 @@ theorem anchor_conflict_NEGATIVE {e : PriceEconomy} (hM : 0 < e.moneyStock)
     have hnext : nextPriceLevel e = priceLevel e * inflationFactor e := by
       unfold nextPriceLevel nextMoneyStock nextVelocity nextRealOutput priceLevel
         inflationFactor
-      field_simp
-      ring
+      field_simp <;> ring
     rw [hnextanchor] at hnext
     have hfac : inflationFactor e = e.anchorPriceLevel / priceLevel e := by
       rw [eq_div_iff (ne_of_gt hP)]
@@ -963,7 +963,7 @@ theorem cited_price_legs :
 level `3`, nominal output target `300`, adjustment speed `1 / 2`, expected inflation
 `1 / 10`, output gap `1 / 5`, supply shock `0`, Phillips slope `1 / 2`, nominal claim `60`,
 nominal rate `8 / 25`. -/
-def witnessEconomy : PriceEconomy where
+noncomputable def witnessEconomy : PriceEconomy where
   moneyStock := 400
   realOutput := 100
   velocity := 1 / 2

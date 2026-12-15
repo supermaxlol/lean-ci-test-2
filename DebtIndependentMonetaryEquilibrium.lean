@@ -150,6 +150,8 @@ the neutrality and indeterminacy results are inside-model statements and are not
 claims about real price dynamics; and no number about any real economy's price
 level, velocity or financing share. -/
 
+noncomputable section
+
 namespace DebtIndependentMonetaryEquilibrium
 
 /-- A scalar debt-independent monetary economy: real output, real transaction volume, prevailing price
@@ -177,77 +179,77 @@ structure MonetaryEconomy where
 
 /-- Clearing price of the money market: nominal supply over real liquidity need, `M / L`. The unit of
 account is priced by settlement demand, not by any debt claim. -/
-def clearingPrice (e : MonetaryEconomy) : ℝ := e.moneySupply / e.liquidityNeed
+noncomputable def clearingPrice (e : MonetaryEconomy) : ℝ := e.moneySupply / e.liquidityNeed
 
 #print axioms DebtIndependentMonetaryEquilibrium.clearingPrice
 
 /-- Real balances at price `P`: nominal stock over price, `M / P`. The settlement medium in real terms. -/
-def realBalances (e : MonetaryEconomy) (P : ℝ) : ℝ := e.moneySupply / P
+noncomputable def realBalances (e : MonetaryEconomy) (P : ℝ) : ℝ := e.moneySupply / P
 
 #print axioms DebtIndependentMonetaryEquilibrium.realBalances
 
 /-- Nominal spending at price `P`: price times real transaction volume, `P * T`. -/
-def nominalSpending (e : MonetaryEconomy) (P : ℝ) : ℝ := P * e.transactionVolume
+noncomputable def nominalSpending (e : MonetaryEconomy) (P : ℝ) : ℝ := P * e.transactionVolume
 
 #print axioms DebtIndependentMonetaryEquilibrium.nominalSpending
 
 /-- Velocity at price `P`: nominal spending over money supply, `P * T / M`. -/
-def velocity (e : MonetaryEconomy) (P : ℝ) : ℝ := P * e.transactionVolume / e.moneySupply
+noncomputable def velocity (e : MonetaryEconomy) (P : ℝ) : ℝ := P * e.transactionVolume / e.moneySupply
 
 #print axioms DebtIndependentMonetaryEquilibrium.velocity
 
 /-- Settlement capacity at price `P`: volume settleable with the real balances held,
 `settlementEfficiency * (M / P)`. -/
-def settlementCapacity (e : MonetaryEconomy) (P : ℝ) : ℝ :=
+noncomputable def settlementCapacity (e : MonetaryEconomy) (P : ℝ) : ℝ :=
   e.settlementEfficiency * realBalances e P
 
 #print axioms DebtIndependentMonetaryEquilibrium.settlementCapacity
 
 /-- Settlement shortfall at price `P`: volume less capacity. Positive exactly when settlement is
 infeasible at that price. -/
-def settlementShortfall (e : MonetaryEconomy) (P : ℝ) : ℝ :=
+noncomputable def settlementShortfall (e : MonetaryEconomy) (P : ℝ) : ℝ :=
   e.transactionVolume - settlementCapacity e P
 
 #print axioms DebtIndependentMonetaryEquilibrium.settlementShortfall
 
 /-- Fair ownership share sold to raise the investment need: `(1 + ρ) * I / Π`, so savers' expected
 payoff is the investment grown at the required ownership return, paid as a share of outcome. -/
-def ownershipShare (e : MonetaryEconomy) : ℝ :=
+noncomputable def ownershipShare (e : MonetaryEconomy) : ℝ :=
   (1 + e.ownershipReturn) * e.investmentNeed / e.expectedPayoff
 
 #print axioms DebtIndependentMonetaryEquilibrium.ownershipShare
 
 /-- Retained share of the entrepreneur: one less the share sold. -/
-def retainedShare (e : MonetaryEconomy) : ℝ := 1 - ownershipShare e
+noncomputable def retainedShare (e : MonetaryEconomy) : ℝ := 1 - ownershipShare e
 
 #print axioms DebtIndependentMonetaryEquilibrium.retainedShare
 
 /-- Savers' expected payoff: the share sold times expected payoff. -/
-def saverExpectedPayoff (e : MonetaryEconomy) : ℝ := ownershipShare e * e.expectedPayoff
+noncomputable def saverExpectedPayoff (e : MonetaryEconomy) : ℝ := ownershipShare e * e.expectedPayoff
 
 #print axioms DebtIndependentMonetaryEquilibrium.saverExpectedPayoff
 
 /-- Entrepreneur's expected residual: the retained share times expected payoff. -/
-def entrepreneurExpectedResidual (e : MonetaryEconomy) : ℝ :=
+noncomputable def entrepreneurExpectedResidual (e : MonetaryEconomy) : ℝ :=
   retainedShare e * e.expectedPayoff
 
 #print axioms DebtIndependentMonetaryEquilibrium.entrepreneurExpectedResidual
 
 /-- Ownership payoff in a state with payoff `Y` at share `θ`: `θ * Y`. State-contingent by
 construction; it can never exceed the payoff it is a share of when `θ ≤ 1`. -/
-def ownershipPayoff (θ : ℝ) (Y : ℝ) : ℝ := θ * Y
+noncomputable def ownershipPayoff (θ : ℝ) (Y : ℝ) : ℝ := θ * Y
 
 #print axioms DebtIndependentMonetaryEquilibrium.ownershipPayoff
 
 /-- Residual payoff in a state with payoff `Y` at share `θ`: `(1 - θ) * Y`. Nonnegative in every state
 when the share is genuine; there is no default state. -/
-def residualPayoff (θ : ℝ) (Y : ℝ) : ℝ := (1 - θ) * Y
+noncomputable def residualPayoff (θ : ℝ) (Y : ℝ) : ℝ := (1 - θ) * Y
 
 #print axioms DebtIndependentMonetaryEquilibrium.residualPayoff
 
 /-- Default gap of the fixed claim in a state with payoff `Y`: fixed claim less payoff. Positive exactly
 when the fixed obligation cannot be met from the project's outcome in that state. -/
-def defaultGap (e : MonetaryEconomy) (Y : ℝ) : ℝ := e.fixedClaim - Y
+noncomputable def defaultGap (e : MonetaryEconomy) (Y : ℝ) : ℝ := e.fixedClaim - Y
 
 #print axioms DebtIndependentMonetaryEquilibrium.defaultGap
 
@@ -255,7 +257,7 @@ def defaultGap (e : MonetaryEconomy) (Y : ℝ) : ℝ := e.fixedClaim - Y
 share is the fair ownership share, the savings pool funds the investment, settlement is feasible at the
 clearing real balances, and the share sold is genuine. No interest-bearing claim appears in any
 condition. Each condition on its own line. -/
-def IsEquilibrium (e : MonetaryEconomy) (P : ℝ) (θ : ℝ) : Prop :=
+noncomputable def IsEquilibrium (e : MonetaryEconomy) (P : ℝ) (θ : ℝ) : Prop :=
   P = clearingPrice e ∧
   θ = ownershipShare e ∧
   e.investmentNeed ≤ e.savingsPool ∧
@@ -505,9 +507,9 @@ theorem investment_coordination {e : MonetaryEconomy} (hΠ : 0 < e.expectedPayof
       e.investmentNeed < e.expectedPayoff / (1 + e.ownershipReturn)) ∧
     (∀ S₂ : ℝ, e.savingsPool ≤ S₂ → e.investmentNeed ≤ e.savingsPool →
       e.investmentNeed ≤ S₂) ∧
-    (∀ Π₂ : ℝ, e.expectedPayoff ≤ Π₂ →
+    (∀ payoff₂ : ℝ, e.expectedPayoff ≤ payoff₂ →
       (1 + e.ownershipReturn) * e.investmentNeed < e.expectedPayoff →
-      (1 + e.ownershipReturn) * e.investmentNeed < Π₂) := by
+      (1 + e.ownershipReturn) * e.investmentNeed < payoff₂) := by
   have hshare := (ownership_finance_terms hΠ).2.2.2.2.1
   refine ⟨?_, ?_, ?_, ?_⟩
   · constructor
@@ -521,7 +523,7 @@ theorem investment_coordination {e : MonetaryEconomy} (hΠ : 0 < e.expectedPayof
     nlinarith [h1]
   · intro S₂ hS hI
     linarith
-  · intro Π₂ hΠ₂ hlt
+  · intro payoff₂ hpayoff₂ hlt
     linarith
 
 #print axioms DebtIndependentMonetaryEquilibrium.investment_coordination
@@ -575,8 +577,8 @@ theorem comparative_statics {e : MonetaryEconomy} (hM : 0 < e.moneySupply)
       e.transactionVolume / L₂ < e.transactionVolume / e.liquidityNeed) ∧
     (∀ Δ : ℝ, 0 < Δ → ownershipShare { e with ownershipReturn := e.ownershipReturn + Δ }
       = ownershipShare e + Δ * e.investmentNeed / e.expectedPayoff) ∧
-    (∀ Π₂ : ℝ, e.expectedPayoff < Π₂ →
-      ownershipShare { e with expectedPayoff := Π₂ } < ownershipShare e) ∧
+    (∀ payoff₂ : ℝ, e.expectedPayoff < payoff₂ →
+      ownershipShare { e with expectedPayoff := payoff₂ } < ownershipShare e) ∧
     (∀ Δ : ℝ, 0 < Δ → ownershipShare { e with investmentNeed := e.investmentNeed + Δ }
       = ownershipShare e + (1 + e.ownershipReturn) * Δ / e.expectedPayoff) := by
   have hLne : e.liquidityNeed ≠ 0 := ne_of_gt hL
@@ -600,14 +602,14 @@ theorem comparative_statics {e : MonetaryEconomy} (hM : 0 < e.moneySupply)
         + Δ * e.investmentNeed / e.expectedPayoff
     field_simp
     ring
-  · intro Π₂ hΠ₂
-    have hΠ₂pos : 0 < Π₂ := lt_trans hΠ hΠ₂
+  · intro payoff₂ hpayoff₂
+    have hpayoff₂pos : 0 < payoff₂ := lt_trans hΠ hpayoff₂
     have hnum : 0 < (1 + e.ownershipReturn) * e.investmentNeed :=
       mul_pos (by linarith) hI
-    show (1 + e.ownershipReturn) * e.investmentNeed / Π₂
+    show (1 + e.ownershipReturn) * e.investmentNeed / payoff₂
       < (1 + e.ownershipReturn) * e.investmentNeed / e.expectedPayoff
-    rw [div_lt_div_iff₀ hΠ₂pos hΠ]
-    nlinarith [mul_lt_mul_of_pos_left hΠ₂ hnum]
+    rw [div_lt_div_iff₀ hpayoff₂pos hΠ]
+    nlinarith [mul_lt_mul_of_pos_left hpayoff₂ hnum]
   · intro Δ _hΔ
     show (1 + e.ownershipReturn) * (e.investmentNeed + Δ) / e.expectedPayoff
       = (1 + e.ownershipReturn) * e.investmentNeed / e.expectedPayoff
@@ -684,8 +686,7 @@ theorem nominal_indeterminacy_without_anchor_NEGATIVE {e : MonetaryEconomy}
       field_simp
     · show P₁ * e.transactionVolume / (P₁ * e.liquidityNeed)
         = P₂ * e.transactionVolume / (P₂ * e.liquidityNeed)
-      field_simp
-      ring
+      field_simp <;> ring
 
 #print axioms DebtIndependentMonetaryEquilibrium.nominal_indeterminacy_without_anchor_NEGATIVE
 
@@ -750,23 +751,23 @@ pool is short, the same holds. Removing interest-bearing debt does not remove sc
 payoff cannot cover the share savers require, or whose cost exceeds real saving, are not funded in this
 architecture either, and must be scaled, repriced or not done. -/
 theorem ownership_finance_not_always_feasible_NEGATIVE {e : MonetaryEconomy}
-    (hΠ : 0 < e.expectedPayoff)
+    (hPay : 0 < e.expectedPayoff)
     (hreach : e.expectedPayoff ≤ (1 + e.ownershipReturn) * e.investmentNeed) :
     1 ≤ ownershipShare e ∧ retainedShare e ≤ 0 ∧
     entrepreneurExpectedResidual e ≤ 0 ∧
     (∀ P : ℝ, ∀ θ : ℝ, ¬ IsEquilibrium e P θ) := by
   have hshare : 1 ≤ ownershipShare e := by
     unfold ownershipShare
-    rw [le_div_iff₀ hΠ]
+    rw [le_div_iff₀ hPay]
     nlinarith [hreach]
   refine ⟨hshare, ?_, ?_, ?_⟩
   · unfold retainedShare
     linarith
-  · rw [(ownership_finance_terms hΠ).2.1]
+  · rw [(ownership_finance_terms hPay).2.1]
     linarith
   · intro P θ h
-    rw [h.2.1] at h
-    have hθ1 := h.2.2.2.2
+    have hθeq : θ = ownershipShare e := h.2.1
+    have hθ1 : θ < 1 := h.2.2.2.2
     linarith
 
 #print axioms DebtIndependentMonetaryEquilibrium.ownership_finance_not_always_feasible_NEGATIVE
@@ -831,7 +832,7 @@ theorem cited_debt_independence_legs :
 `60`, liquidity need `30`, settlement efficiency `4`, savings pool `50`, investment need `40`, expected
 payoff `60`, ownership return `1 / 4`, good payoff `90`, bad payoff `30`, good probability `1 / 2`,
 fixed claim `50`. -/
-def witnessEconomy : MonetaryEconomy where
+noncomputable def witnessEconomy : MonetaryEconomy where
   realOutput := 200
   transactionVolume := 100
   priceLevel := 2

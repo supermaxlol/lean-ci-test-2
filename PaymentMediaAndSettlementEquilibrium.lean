@@ -159,6 +159,8 @@ model); no claim that full backing fails to give par under segregated custody,
 which is not modelled; and no number about any real economy's payment volume,
 velocity or discount. -/
 
+noncomputable section
+
 namespace PaymentMediaAndSettlementEquilibrium
 
 open scoped BigOperators
@@ -183,29 +185,29 @@ structure PaymentEconomy where
 #print axioms PaymentMediaAndSettlementEquilibrium.PaymentEconomy
 
 /-- Expected redemption loss per unit of face value: issuer risk times the unrecovered fraction. -/
-def expectedLossRate (e : PaymentEconomy) : ℝ := e.issuerRisk * (1 - e.recoveryRate)
+noncomputable def expectedLossRate (e : PaymentEconomy) : ℝ := e.issuerRisk * (1 - e.recoveryRate)
 
 #print axioms PaymentMediaAndSettlementEquilibrium.expectedLossRate
 
 /-- Media value per unit of face value: one less the expected redemption loss. Par is value one. -/
-def mediaValue (e : PaymentEconomy) : ℝ := 1 - expectedLossRate e
+noncomputable def mediaValue (e : PaymentEconomy) : ℝ := 1 - expectedLossRate e
 
 #print axioms PaymentMediaAndSettlementEquilibrium.mediaValue
 
 /-- Discount from par per unit of face value: one less media value. -/
-def discount (e : PaymentEconomy) : ℝ := 1 - mediaValue e
+noncomputable def discount (e : PaymentEconomy) : ℝ := 1 - mediaValue e
 
 #print axioms PaymentMediaAndSettlementEquilibrium.discount
 
 /-- Acceptance payoff at acceptance share `a`: network benefit, less handling cost, less expected loss.
 The benefit term is what makes acceptance a coordination problem. -/
-def acceptancePayoff (e : PaymentEconomy) (a : ℝ) : ℝ :=
+noncomputable def acceptancePayoff (e : PaymentEconomy) (a : ℝ) : ℝ :=
   e.acceptanceBenefit * a - e.acceptanceCost - expectedLossRate e
 
 #print axioms PaymentMediaAndSettlementEquilibrium.acceptancePayoff
 
 /-- Acceptance tipping threshold: the share at which accepting exactly breaks even. -/
-def acceptanceThreshold (e : PaymentEconomy) : ℝ :=
+noncomputable def acceptanceThreshold (e : PaymentEconomy) : ℝ :=
   (e.acceptanceCost + expectedLossRate e) / e.acceptanceBenefit
 
 #print axioms PaymentMediaAndSettlementEquilibrium.acceptanceThreshold
@@ -219,54 +221,54 @@ def IsAcceptanceEquilibrium (e : PaymentEconomy) (a : ℝ) : Prop :=
 #print axioms PaymentMediaAndSettlementEquilibrium.IsAcceptanceEquilibrium
 
 /-- Net settlement obligations after multilateral netting: the unoffset fraction of gross volume. -/
-def netObligations (e : PaymentEconomy) : ℝ := (1 - e.nettingShare) * e.paymentVolume
+noncomputable def netObligations (e : PaymentEconomy) : ℝ := (1 - e.nettingShare) * e.paymentVolume
 
 #print axioms PaymentMediaAndSettlementEquilibrium.netObligations
 
 /-- Netting saving: the offset fraction of gross volume that never needs final settlement liquidity. -/
-def nettingSaving (e : PaymentEconomy) : ℝ := e.nettingShare * e.paymentVolume
+noncomputable def nettingSaving (e : PaymentEconomy) : ℝ := e.nettingShare * e.paymentVolume
 
 #print axioms PaymentMediaAndSettlementEquilibrium.nettingSaving
 
 /-- Settled volume from stock `M` accepted by share `a`: acceptance times stock times turnover. -/
-def settledVolume (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ := a * M * e.turnoverRate
+noncomputable def settledVolume (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ := a * M * e.turnoverRate
 
 #print axioms PaymentMediaAndSettlementEquilibrium.settledVolume
 
 /-- Required stock to settle gross volume at acceptance share `a`: volume over acceptance times turnover. -/
-def requiredStock (e : PaymentEconomy) (a : ℝ) : ℝ := e.paymentVolume / (a * e.turnoverRate)
+noncomputable def requiredStock (e : PaymentEconomy) (a : ℝ) : ℝ := e.paymentVolume / (a * e.turnoverRate)
 
 #print axioms PaymentMediaAndSettlementEquilibrium.requiredStock
 
 /-- In-flight unsettled value: the settlement-lag fraction of gross volume sitting unsettled. -/
-def inFlightExposure (e : PaymentEconomy) : ℝ := e.settlementLag * e.paymentVolume
+noncomputable def inFlightExposure (e : PaymentEconomy) : ℝ := e.settlementLag * e.paymentVolume
 
 #print axioms PaymentMediaAndSettlementEquilibrium.inFlightExposure
 
 /-- Expected loss on in-flight value while it sits unsettled. -/
-def expectedSettlementLoss (e : PaymentEconomy) : ℝ := inFlightExposure e * expectedLossRate e
+noncomputable def expectedSettlementLoss (e : PaymentEconomy) : ℝ := inFlightExposure e * expectedLossRate e
 
 #print axioms PaymentMediaAndSettlementEquilibrium.expectedSettlementLoss
 
 /-- Backing ratio of stock `M`: reserve backing over stock issued. One is full backing. -/
-def backingRatio (e : PaymentEconomy) (M : ℝ) : ℝ := e.reserveBacking / M
+noncomputable def backingRatio (e : PaymentEconomy) (M : ℝ) : ℝ := e.reserveBacking / M
 
 #print axioms PaymentMediaAndSettlementEquilibrium.backingRatio
 
 /-- Redemption shortfall of stock `M`: stock less backing. Positive means under-backed. -/
-def redemptionShortfall (e : PaymentEconomy) (M : ℝ) : ℝ := M - e.reserveBacking
+noncomputable def redemptionShortfall (e : PaymentEconomy) (M : ℝ) : ℝ := M - e.reserveBacking
 
 #print axioms PaymentMediaAndSettlementEquilibrium.redemptionShortfall
 
 /-- Issuer fee revenue at acceptance `a` and stock `M`: fee times settled volume. -/
-def issuerRevenue (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ :=
+noncomputable def issuerRevenue (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ :=
   e.settlementFee * settledVolume e a M
 
 #print axioms PaymentMediaAndSettlementEquilibrium.issuerRevenue
 
 /-- Issuer profit: fee revenue plus return on backing, less operating cost and the expected-loss
 provision on the stock. The backing is productive assets, not interest-bearing debt. -/
-def issuerProfit (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ :=
+noncomputable def issuerProfit (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ :=
   issuerRevenue e a M + e.backingReturn * e.reserveBacking
     - e.operatingCost * settledVolume e a M - expectedLossRate e * M
 
@@ -274,7 +276,7 @@ def issuerProfit (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ :=
 
 /-- Break-even settlement fee at acceptance `a` and stock `M`: operating cost plus the expected-loss
 provision net of backing return, per unit settled. -/
-def breakEvenFee (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ :=
+noncomputable def breakEvenFee (e : PaymentEconomy) (a : ℝ) (M : ℝ) : ℝ :=
   e.operatingCost + (expectedLossRate e * M - e.backingReturn * e.reserveBacking)
     / settledVolume e a M
 
@@ -720,10 +722,9 @@ theorem comparative_statics {e : PaymentEconomy} (hT : 0 < e.paymentVolume)
           / e.acceptanceBenefit
       unfold expectedLossRate at hloss
       exact div_lt_div_of_pos_right (by linarith) hb
-    · show e.issuerRisk * (1 - e.recoveryRate)
-        < (e.issuerRisk + Δ) * (1 - e.recoveryRate)
+    · simp only [discount, mediaValue, expectedLossRate]
       unfold expectedLossRate at hloss
-      exact hloss
+      linarith
   · intro Δ hΔ _hρ
     have hloss : e.issuerRisk * (1 - (e.recoveryRate + Δ))
         < expectedLossRate e := by
@@ -736,10 +737,9 @@ theorem comparative_statics {e : PaymentEconomy} (hT : 0 < e.paymentVolume)
           / e.acceptanceBenefit
       unfold expectedLossRate at hloss
       exact div_lt_div_of_pos_right (by linarith) hb
-    · show e.issuerRisk * (1 - (e.recoveryRate + Δ))
-        < e.issuerRisk * (1 - e.recoveryRate)
+    · simp only [discount, mediaValue, expectedLossRate]
       unfold expectedLossRate at hloss
-      exact hloss
+      linarith
   · intro b₂ hb₂
     have hb₂pos : 0 < b₂ := lt_trans hb hb₂
     show (e.acceptanceCost + e.issuerRisk * (1 - e.recoveryRate)) / b₂
@@ -935,7 +935,7 @@ theorem cited_settlement_legs :
 /-- The witness economy: payment volume `120`, netting share `1 / 4`, turnover rate `3`, acceptance benefit
 `1 / 2`, acceptance cost `1 / 10`, issuer risk `1 / 10`, recovery rate `1 / 2`, reserve backing `50`,
 settlement lag `1 / 5`, settlement fee `1 / 50`, operating cost `1 / 100`, backing return `1 / 25`. -/
-def witnessEconomy : PaymentEconomy where
+noncomputable def witnessEconomy : PaymentEconomy where
   paymentVolume := 120
   nettingShare := 1 / 4
   turnoverRate := 3
