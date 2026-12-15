@@ -332,7 +332,6 @@ theorem ownership_cycle_incidence (c : CycleEconomy)
     exact mul_pos (div_pos hF hsum) (by linarith)
   · rw [hent, hout]
     field_simp
-    ring
 
 #print axioms BusinessCycleRiskSharing.ownership_cycle_incidence
 
@@ -494,7 +493,6 @@ theorem default_and_solvency_thresholds (c : CycleEconomy)
     · rw [min_eq_left h, max_eq_right (by linarith)]
       ring
     · rw [min_eq_right h, max_eq_left (by linarith)]
-      ring
   · constructor
     · intro h
       by_contra hcon

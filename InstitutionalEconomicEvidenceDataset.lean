@@ -704,8 +704,9 @@ theorem target_coverage_and_tolerance (s : DatasetSystem) :
   · constructor
     · intro h
       by_contra hcon
-      push_neg at hcon
-      have hle : |coverageResidual s| ≤ s.tolerance := abs_le.mpr ⟨hcon.1, hcon.2⟩
+      have hle : |coverageResidual s| ≤ s.tolerance :=
+        abs_le.mpr ⟨le_of_not_gt (not_or.mp hcon).1,
+          le_of_not_gt (not_or.mp hcon).2⟩
       linarith
     · intro h
       rcases h with h | h

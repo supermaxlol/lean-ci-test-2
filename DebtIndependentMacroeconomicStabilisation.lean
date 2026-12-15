@@ -506,9 +506,9 @@ theorem ownership_vs_debt_service (c : StabilisationSystem) :
     exact (gap_arithmetic (debtService c) receipts).2.1
   · intro h0 h1 hrec
     unfold ownershipPayment
+    have hnonneg : (0 : ℝ) ≤ 1 - c.ownershipShare := by linarith
     exact ⟨mul_nonneg h0 hrec,
-      by nlinarith [mul_nonneg (show (0 : ℝ) ≤ 1 - c.ownershipShare by linarith)
-        hrec]⟩
+      by nlinarith [mul_nonneg hnonneg hrec]⟩
   · intro share
     ring
   · intro hshare hrec
@@ -631,6 +631,7 @@ theorem stabilisation_without_debt (c : StabilisationSystem) :
     unfold supportUsed
     exact min_eq_right hcover
   · intro hcover hbelow
+    unfold outputGap gapOf at hcover
     unfold stabilisedOutput supportUsed outputGap gapOf
     rw [min_eq_right hcover, max_eq_left (by linarith :
       (0 : ℝ) ≤ c.targetOutput - c.shockedOutput)]

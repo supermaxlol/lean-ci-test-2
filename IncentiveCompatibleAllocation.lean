@@ -616,8 +616,12 @@ theorem cited_mechanism_legs
       I Ω _ _ _ _
   · exact @StrategyProofAllocationVCG.QuasilinearCore.not_isDSIC_zero_of_maximizesWelfare
       ι α _ _ hι hα f hf
-  · exact @MedianStrategyProof.rmed_strategyproof κ _ weights ideals
+  · have h := @MedianStrategyProof.rmed_strategyproof κ _ weights ideals
       hweights hideals voter U hsp r hr
+    convert h using 2
+    congr 1
+    ext k
+    by_cases hk : k = voter <;> simp [Function.update_apply, hk]
   · exact @Screening.ps_no_selection S _ π π' y θ μ u0 hμ hμ'
 
 #print axioms IncentiveCompatibleAllocation.cited_mechanism_legs

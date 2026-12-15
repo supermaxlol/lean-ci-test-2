@@ -390,10 +390,10 @@ theorem production_decomposition {m : MacroFluctuation} :
   refine ⟨rfl, ⟨fun h => by linarith, fun h => by linarith⟩,
     by ring, ⟨fun h => ⟨h.1, h.2, by ring⟩,
       fun h => ⟨h.1, h.2.1⟩⟩, by ring,
-    fun hlab hα0 hα1 hcap hout => by nlinarith [hlab, hα0, hα1,
-      hcap, hout, mul_nonneg hα0 (neg_nonneg.mpr hcap),
-      mul_pos (by linarith : (0:ℝ) < 1 - m.capitalShare)
-        (neg_pos.mpr hlab)]⟩
+    fun hlab hα0 hα1 hcap hout => by
+      have h1 : (0 : ℝ) < 1 - m.capitalShare := by linarith
+      nlinarith [mul_nonneg hα0 (neg_nonneg.mpr hcap),
+        mul_pos h1 (neg_pos.mpr hlab)]⟩
 
 #print axioms AggregateEconomicFluctuations.production_decomposition
 
@@ -438,7 +438,7 @@ theorem impulse_response {m : MacroFluctuation} :
             (mul_neg_of_pos_of_neg hpow hshock)
         linarith,
     fun hρ t => by
-      rw [abs_mul, ← abs_pow]
+      rw [abs_mul, abs_pow]
       have hpow : |m.persistence| ^ t ≤ 1 :=
         pow_le_one₀ (abs_nonneg _) hρ
       calc |m.persistence| ^ t * |m.shock|
@@ -596,7 +596,7 @@ theorem consumption_investment_employment
       have hpow : 0 < m.persistence ^ t := pow_pos hρ0 t
       refine ⟨mul_pos hpow hshock, ?_⟩
       rw [pow_succ']
-      have hchange : m.persistence * (m.persistence ^ t * m.shock)
+      have hchange : m.persistence * m.persistence ^ t * m.shock
           - m.persistence ^ t * m.shock < 0 := by
         have hlt : m.persistence * (m.persistence ^ t * m.shock)
             < 1 * (m.persistence ^ t * m.shock) :=

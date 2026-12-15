@@ -590,8 +590,9 @@ theorem prediction_residual_implication (s : ObservableSystem) :
   · constructor
     · intro h
       by_contra hcon
-      push_neg at hcon
-      have hle : |predictionResidual s| ≤ s.tolerance := abs_le.mpr ⟨hcon.1, hcon.2⟩
+      have hle : |predictionResidual s| ≤ s.tolerance :=
+        abs_le.mpr ⟨le_of_not_gt (not_or.mp hcon).1,
+          le_of_not_gt (not_or.mp hcon).2⟩
       linarith
     · intro h
       rcases h with h | h
