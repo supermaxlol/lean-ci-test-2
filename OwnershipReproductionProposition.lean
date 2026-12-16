@@ -9,8 +9,8 @@ import OwnershipComposition
 # Ownership reproduction proposition (Stage 1546)
 
 TEER roadmap 1517--1616, Milestone 33 (1537--1546), productive ownership, Stage 1546: `OwnershipReproductionProposition`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+Integrated stage in `workspace/drafts-1517-1616/`; integrated into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Characterise conditions under which ownership structures reproduce and evolve alongside productive assets.
 
 Overlap: landed `IntergenerationalOwnershipReproduction`, `OwnershipDynamics` and `ControlInheritance` already characterise ownership reproduction; this file is a bridge/interface layer stating the levy-share fixed point and joining it to landed pro-rata persistence. Gate B content beyond this layer is not claimed.
@@ -76,10 +76,18 @@ theorem headline {H : Type*} [Fintype H] [Nonempty H]
   rw [h]
   ring
 
+
 theorem witness_concrete :
+    shareNext
+        (∑ i, ShareConvergence.path (fun _ : ℕ => (1 : ℝ) / 2) 0
+          (Fintype.card (Fin 2) : ℝ) ((![1 / 4, 3 / 4] : Fin 2 → ℝ) i) 3)
+        (1 / 2) 2 = (1 - 1 / 2) + (1 / 2) / 2 ∧
     shareNext (1 / 4) (1 / 2) 4 = 1 / 4 ∧
     shareNext (4 / 5) (1 / 2) 4 = 21 / 40 := by
-  unfold shareNext; norm_num
+  have h := headline (H := Fin 2) (fun _ : ℕ => (1 : ℝ) / 2)
+    (fun _ => by norm_num) 0 (1 / 2) 2 (![1 / 4, 3 / 4] : Fin 2 → ℝ)
+    (by norm_num [Fin.sum_univ_two]) 3
+  refine ⟨h, ?_, ?_⟩ <;> unfold shareNext <;> norm_num
 
 #print axioms OwnershipReproductionProposition.shareNext
 #print axioms OwnershipReproductionProposition.equal_share_fixed
