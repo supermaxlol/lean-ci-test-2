@@ -147,7 +147,7 @@ along the path; stored hours are bound only in aggregate —
 pointwise equality of stored and chosen hours is not a regime
 clause and is not claimed; the price is unit cost in the slack
 regime (Stage 1255), not formed by household demand. Draft,
-not yet compiled; CI is the first compiler. Manifest, lakefile
+compiled in the library; CI compiles the integrated library. Manifest, lakefile
 and axiom-log entries follow CI confirmation.
 
 **Not claimed.** That every feasible state or every selection
@@ -880,6 +880,33 @@ theorem binding_witness :
     hbind.spending.2.1⟩
 
 #print axioms HouseholdOptimalityBinding.binding_witness
+
+/-- **Headline witness.** Applying
+`equilibrium_household_binding` at date `0` of the concrete
+horizon one equilibrium gives the binding package and the unit
+cost price at that tuple. Labour is `1 / 4`. -/
+theorem equilibrium_household_binding_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (sel : DerivedSelection (Fin 1))
+      (eq : EndogenousFiniteHorizonExistence.EndogenousEquilibrium
+        (P := Unit) par menu b 1),
+      Binding par (eq.state 0) (eq.sel 0) ∧
+      eq.price 0
+        = JointComputeFactorChoice.unitCost par.q par.a ∧
+      sel.L = 1 / 4 := by
+  obtain ⟨par, V, menu, b, -, _s0, sel, -, -, hbK, hbKc, _hdom,
+    _hregime, -, hfin, hL, -, -, -, -⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  obtain ⟨eq, -⟩ := hfin 1
+  have h := equilibrium_household_binding par V menu b 1 eq hbK
+    hbKc 0 (by norm_num)
+  exact ⟨par, menu, b, sel, eq, h.1, h.2.1, hL⟩
+
+#print axioms
+  HouseholdOptimalityBinding.equilibrium_household_binding_witness
 
 end HouseholdOptimalityBinding
 

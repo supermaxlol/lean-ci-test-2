@@ -17,7 +17,7 @@ welfare sign of the issuance floor flips between utilitarian log
 welfare and a supplied patience-weighted criterion; Stage 1206
 (`ComputeResilienceWelfareBoundary`) stated a three-objective
 resilience frontier and claimed no scalar ranking across it;
-draft Stage 1299 compared the two regimes by Pareto dominance
+Stage 1299 compared the two regimes by Pareto dominance
 alone and found the ranking turns on what binds. This stage
 states the criteria comparison once, over one common allocation
 space, and separates what the mathematics settles from what it
@@ -147,7 +147,7 @@ non-representability of the majority cycle by any score.
 (`VotingRulesOnMenu`: `Beats`, `majorityRule`,
 `rule_choice_not_chosen`, reached through Stage 1267's imports),
 Stage 1267 (`AmendmentCycles`: `majority_cycle`, `cycleA`,
-`cycleB`, `cycleC`, `cyclePay`, `cycleShares`). Draft Stage
+`cycleB`, `cycleC`, `cyclePay`, `cycleShares`). Stage
 1299's Pareto comparison of the regimes is the context this
 stage generalises; it is not imported and nothing below depends
 on it. Every cited statement is used as proved in its stage,
@@ -889,5 +889,32 @@ theorem witness_criteria :
     exact ⟨0, by norm_num⟩
 
 #print axioms SocialChoiceAndWelfareCriteria.witness_criteria
+
+
+/-- **Headline witness.** Forced agreement applied at three
+against two for both agents. The utilitarian and weighted
+criteria rank three strictly above. The floor ranks it weakly
+above. -/
+theorem pareto_agreement_witness :
+    RanksAbove (utilitarianCriterion (ι := Fin 2))
+        ![3, 3] ![2, 2] ∧
+      RanksAbove
+        (weightedCriterion ![1, 3]
+          (fun i => by fin_cases i <;> norm_num))
+        ![3, 3] ![2, 2] ∧
+      (floorCriterion (ι := Fin 2)).score ![2, 2]
+        ≤ (floorCriterion (ι := Fin 2)).score ![3, 3] := by
+  have hdom : ParetoDominates (![3, 3] : Fin 2 → ℝ)
+      (![2, 2] : Fin 2 → ℝ) := by
+    refine ⟨fun i => ?_, 0, by norm_num⟩
+    fin_cases i <;> norm_num
+  have hstrict := pareto_strict_agreement ![3, 3] ![2, 2] hdom
+  have hweak := pareto_weak_agreement ![3, 3] ![2, 2] hdom.1
+  exact ⟨hstrict _ utilitarian_strict,
+    hstrict _ (weighted_strict ![1, 3]
+      (fun i => by fin_cases i <;> norm_num)),
+    hweak _⟩
+
+#print axioms SocialChoiceAndWelfareCriteria.pareto_agreement_witness
 
 end SocialChoiceAndWelfareCriteria

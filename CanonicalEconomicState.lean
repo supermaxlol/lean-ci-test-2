@@ -143,7 +143,7 @@ Stages 250–355 definition copies to the canonical names above,
 with copy-equality lemmas (Stage 1362); any identification with
 Stage 409's earlier canonical state; and household, firm and
 price binding to this state, which are Stages 1318–1320. Draft,
-not yet compiled; CI is the first compiler. Manifest, lakefile
+compiled in the library; CI compiles the integrated library. Manifest, lakefile
 and axiom-log entries follow CI confirmation.
 
 **Not claimed.** That coherence is preserved by `CanonicalStep`
@@ -723,6 +723,19 @@ theorem canonicalStep_claims_not_pinned
     linarith
 
 #print axioms CanonicalEconomicState.canonicalStep_claims_not_pinned
+
+/-- **Headline witness.** The concrete coherent state has
+capital `2` and distinct claims. Applying `claims_total` at
+total `4` gives ownership weighted conservation at that state. -/
+theorem claims_total_witness :
+    (∑ i, witnessState.x i * 4) = 4 ∧ Coherent witnessState ∧
+      capital witnessState = 2 ∧
+      witnessState.claims true ≠ witnessState.claims false :=
+  ⟨claims_total witnessState witness_coherent 4, witness_coherent,
+    witness_coherent_and_values.2.1,
+    by norm_num [witnessState]⟩
+
+#print axioms CanonicalEconomicState.claims_total_witness
 
 end CanonicalEconomicState
 
