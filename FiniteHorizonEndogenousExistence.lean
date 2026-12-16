@@ -132,8 +132,8 @@ conditional on the named Stage 1324 successor-closure hypothesis,
 whose discharge — successor adequacy, successor labour
 consistency, distribution endpoints and return-regime persistence
 at kernel states — is open, as is deriving Stage 1270 governance
-compatibility from kernel membership. Draft, not yet compiled;
-CI is the first compiler. Manifest, lakefile and axiom-log
+compatibility from kernel membership. Integrated in the integrated library, compiled in the library;
+CI compiles the integrated library. Manifest, lakefile and axiom-log
 entries follow CI confirmation.
 
 **Not claimed.** Existence from arbitrary feasible or domain
@@ -773,6 +773,33 @@ theorem acceptance_tests :
     ⟨par, V, menu, b, s0, hviable, heq⟩⟩
 
 #print axioms FiniteHorizonEndogenousExistence.acceptance_tests
+
+/-- **Headline witness.** Applying
+`finite_existence_from_kernel` at the concrete kernel state
+gives equilibria at horizons `2` and `3` from the same state.
+The witness step is stationary. A non-constant witness path is
+OPEN. The label stays PARTIAL. -/
+theorem finite_existence_from_kernel_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1)),
+      s0 ∈ ViableForever par menu b ∧
+      (∃ eq : EndogenousEquilibrium par menu b 2,
+        eq.state 0 = s0) ∧
+      (∃ eq : EndogenousEquilibrium par menu b 3,
+        eq.state 0 = s0) ∧
+      s0.K = 1 ∧ s0.Kc = 1 := by
+  obtain ⟨par, V, menu, b, s0, -, hbK, hbKc, hkernel, hviable,
+    -, -, -, -, -, -, hK, hKc⟩ := kernel_witness
+  have h := finite_existence_from_kernel par V menu b hbK hbKc s0
+  exact ⟨par, menu, b, s0, hviable, h.1 2 (hkernel 2),
+    h.2 hviable 3, hK, hKc⟩
+
+#print axioms
+  FiniteHorizonEndogenousExistence.finite_existence_from_kernel_witness
 
 end FiniteHorizonEndogenousExistence
 
