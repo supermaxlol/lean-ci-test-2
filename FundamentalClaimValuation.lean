@@ -351,7 +351,7 @@ theorem fundamental_claim_valuation
       (par.βi F.i * requiredDividend par F.i)).2.2.2.1
     rw [h1210]
     unfold requiredDividend
-    rw [div_eq_iff (sub_ne_zero.mpr (ne_of_lt (V.hβi1 F.i)))]
+    rw [div_eq_iff (sub_pos.mpr (V.hβi1 F.i)).ne']
     field_simp [(V.hβi F.i).ne']
   refine ⟨hprice, htvc.2 F.i, htvc.1,
     fun t => TransversalityNoBubble.claim_price_fundamental

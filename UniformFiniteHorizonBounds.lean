@@ -322,8 +322,8 @@ theorem uniform_bounds_of_coherent_family
         par menu b (inf.state t) hdom
     exact ⟨h1, h2, h3, h4, h5, hKB _ h1 h2, hKcB _ h3 h4,
       inf.price_eq t⟩
-  · have htT : t ≤ T := le_trans (min_le_left T T') ht
-    have htT' : t ≤ T' := le_trans (min_le_right T T') ht
+  · have htT : t ≤ T := le_trans ht (min_le_left T T')
+    have htT' : t ≤ T' := le_trans ht (min_le_right T T')
     rw [hagree T t htT, hagree T' t htT']
 
 #print axioms
@@ -626,9 +626,11 @@ theorem uniform_bounds_witness :
       (J := Fin 1) (P := Unit) par V menu b Good hGood rule s0
       hs0 hbK hbKc
   refine ⟨par, V, menu, b, Good, s0, hGood, hs0, hbK, hbKc,
-    hK, hKc, eq, inf, hinf0, hagree,
-    fun (T t : ℕ) (ht : t ≤ T) => (hfin T t ht).1,
-    fun (t : ℕ) => ⟨(hinf t).1, (hinf t).2.2⟩⟩
+    hK, hKc, ⟨eq, inf, hinf0, hagree, ?_, ?_⟩⟩
+  · intro T t ht
+    exact (hfin T t ht).1
+  · intro t
+    exact ⟨(hinf t).1, (hinf t).2.2⟩
 
 #print axioms UniformFiniteHorizonBounds.uniform_bounds_witness
 
