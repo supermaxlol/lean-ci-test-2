@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL corollary bundle for a defined value, one known shock and constant parameters. No scrapping or resale equilibrium choice is derived.
+
 -/
 import ComputeInvestment
 import ComputeDemandClearing
@@ -36,7 +39,7 @@ decays at `δh` and is held at rate `ρ`, with `δh + ρ > 0`. While running at 
 **Built on.** Stage 1125 (`threshold_iff`, `reserve_keeps`, `demand_loss_shared`), Stage 1133
 (`long_run_iff`), the ownership allocation identity of `EnergyComputeOwnership`.
 
-**Status: PROVED** for the stated model: one shock, known at arrival, constant `u`, `δh`, `ρ`.
+**Status: PARTIAL. Corollary bundle for a defined value, one known shock and constant parameters. No scrapping decision is proved.
 
 **Not claimed.** Priced obsolescence risk before arrival. Any number about real hardware prices.
 -/
