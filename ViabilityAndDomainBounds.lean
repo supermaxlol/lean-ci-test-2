@@ -68,7 +68,7 @@ the transitions force above and below them.
   cumulative inequalities on net flow and on earmarking less net
   flow against opening cash and free cash.
 * `ViableBounds`, `viableBounds_iff_viable`,
-  `viableBounds_iff_cumulative` (headline): viability read on the
+  `supplied_path_bounds_iff_cumulative` (headline): viability read on the
   canonical path -- clearing, capacity floor, solvency, reserve
   inside cash -- is Stage 1156 `Viable` at the path's own budget,
   capacity path, investment path and clearing predicate, and is
@@ -130,7 +130,7 @@ the transitions force above and below them.
 (`SystemViable`, `system_viable_iff_cumulative`), Stage 1246
 (`viabilitySlack`, `governanceBudget`,
 `governance_decision_preserves_viability`,
-`viable_equilibrium_exists_iff_cumulative`), Stage 1275
+`viable_iff_cumulative_of_supplied_equilibrium`), Stage 1275
 (`prefixDeficit`, `reserve_criterion`), Stage 1237
 (`ComputeEquilibriumParams`, `ParamsValid`, `outflowRate`,
 `Selection`, `StepWith`), Stage 1252 (`EndogenousState`,
@@ -162,8 +162,8 @@ state is forced viable by anything here, and the NEGATIVEs show
 the transitions alone cannot force it); register and claims
 successors (unpinned in Stage 1317, unread here); regularity of
 the equilibrium correspondence (Stage 1325); existence from the
-characterised domain (Stage 1326). Draft, not yet compiled; CI
-is the first compiler. Manifest, lakefile and axiom-log entries
+characterised domain (Stage 1326). Integrated; CI
+compiles the integrated library. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 **Not claimed.** Successor closure of the admissible or viable
@@ -726,7 +726,7 @@ against capacity slack (Stage 1156, cited), cumulative net flow
 against opening cash, and cumulative earmarking less draws less
 net flow against opening free cash. No per-date simulation is
 needed, and each bound names the supplied path it prices. -/
-theorem viableBounds_iff_cumulative
+theorem supplied_path_bounds_iff_cumulative
     (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
       I κ J)
     (path : CanonicalPath par) (B : ℝ) (T : ℕ) :
@@ -780,7 +780,7 @@ theorem viableBounds_iff_cumulative
       ⟨hclear, hshortfall, hcashbudget, hreservebudget⟩
     exact ⟨hclear, hviable.2.1, hsolv.1, hsolv.2⟩
 
-#print axioms ViabilityAndDomainBounds.viableBounds_iff_cumulative
+#print axioms ViabilityAndDomainBounds.supplied_path_bounds_iff_cumulative
 
 omit [DecidableEq I] [Fintype κ] [Fintype J] [DecidableEq J] in
 /-- **Forever viability on the canonical path is a cumulative
@@ -823,13 +823,13 @@ theorem viableBoundsForever_iff_cumulative
                 - path.netFlow s))
             ≤ path.cash 0 - path.reserve 0 :=
       fun T : ℕ =>
-        (viableBounds_iff_cumulative par path B T).mp (h T)
+        (supplied_path_bounds_iff_cumulative par path B T).mp (h T)
     exact ⟨fun t : ℕ => (hc (t + 1)).1 t (by omega),
       fun t : ℕ => (hc t).2.1 t le_rfl,
       fun t : ℕ => (hc t).2.2.1 t le_rfl,
       fun t : ℕ => (hc t).2.2.2 t le_rfl⟩
   · rintro ⟨hclear, hshortfall, hcashcum, hgapcum⟩ T
-    exact (viableBounds_iff_cumulative par path B T).mpr
+    exact (supplied_path_bounds_iff_cumulative par path B T).mpr
       ⟨fun (t : ℕ) (_ : t < T) => hclear t,
         fun (t : ℕ) (_ : t ≤ T) => hshortfall t,
         fun (t : ℕ) (_ : t ≤ T) => hcashcum t,
@@ -955,7 +955,7 @@ omit [DecidableEq I] [DecidableEq J] in
 path viable at its own budget, stock path and clearing predicate
 satisfies the cumulative shortfall, cash and reserve bounds
 along the path: Stage 1246
-`viable_equilibrium_exists_iff_cumulative`, cited. The
+`viable_iff_cumulative_of_supplied_equilibrium`, cited. The
 investment path is the extracted one of Stage 1246
 `equilibrium_paths` at instantiation, not supplied here. -/
 theorem equilibrium_viability_bounds
@@ -990,7 +990,7 @@ theorem equilibrium_viability_bounds
       (eq.state 0).budget.reserve t
         ≤ (eq.state 0).budget.cash t := by
   classical
-  exact (ComputeEquilibriumViability.viable_equilibrium_exists_iff_cumulative.{_, _, _, _, _, 0}
+  exact (ComputeEquilibriumViability.viable_iff_cumulative_of_supplied_equilibrium.{_, _, _, _, _, 0}
     par tr T Terminal eq inv hinv B).1.mp h
 
 #print axioms ViabilityAndDomainBounds.equilibrium_viability_bounds
@@ -1314,6 +1314,23 @@ theorem witness_viableBounds_and_values :
   exact ⟨h1, h4, h3, h6⟩
 
 #print axioms ViabilityAndDomainBounds.witness_viableBounds_and_values
+
+/-- **Headline witness.** Applying
+`viableBoundsForever_iff_cumulative` at the concrete path gives
+clearing at every date and the cumulative cash condition.
+Capacity is `4`. Cash is `5`. -/
+theorem viableBoundsForever_iff_cumulative_witness :
+    (∀ t : ℕ, witnessPath.clearing t) ∧
+      (∀ t : ℕ, -witnessPath.cash 0
+        ≤ ∑ s ∈ Finset.range t, witnessPath.netFlow s) ∧
+      witnessPath.capacity 0 = 4 ∧ witnessPath.cash 0 = 5 := by
+  have h := (viableBoundsForever_iff_cumulative witnessPar
+    witnessPath 3).mp
+    witness_viableBounds_and_values.2.2.2.2.2.1
+  exact ⟨h.1, h.2.2.1, rfl, rfl⟩
+
+#print axioms
+  ViabilityAndDomainBounds.viableBoundsForever_iff_cumulative_witness
 
 end ViabilityAndDomainBounds
 
