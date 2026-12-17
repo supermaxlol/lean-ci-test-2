@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Stage 720 (draft): the committed fee set by a log-utility supplier (699's open item).
+/-! Stage 720: the committed fee set by a log-utility supplier (699's open item).
 
 699: the supplier of a committed running cost `c` receives `min(n_s, f)` in state `s` (owners keep
 `max(n_s − f, 0)`), and a fee breaking even IN EXPECTATION exists iff `c ≤ E[n]`. Here the supplier is a household
@@ -16,7 +16,7 @@ Since `log` is concave, `G ≤ log(W0 − c + E n)`, so the log supplier needs `
 risky: risk aversion raises the break-even fee above 699's expected-value fee.
 Not claimed: the supplier's saving and portfolio decision (here its wealth is fixed); equilibrium among
 competing suppliers.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset Set
@@ -72,6 +72,48 @@ theorem fee_exists (hc0 : 0 < c) (h1 : ∑ s, π s = 1)
     rw [h0]; exact Real.log_le_log (by linarith) (by linarith)
   obtain ⟨f, hf, hgf⟩ := intermediate_value_Icc hN hcont ⟨hlow, hfull ▸ hG⟩
   exact ⟨f, hf, hgf⟩
+
+
+omit hπ hn hc in
+/-- Batch H witness and composition: one state, certain payoff `2`,
+wealth `2` and committed cost `1`. `fee_exists` gives a break-even fee,
+and `fee_needs` gives the necessary full pass-through bound for every
+acceptable fee. -/
+theorem fee_witness_composition :
+    (∃ f ∈ Set.Icc (0 : ℝ) (∑ _ : Unit, (2 : ℝ)),
+      g (fun _ : Unit => 1) (fun _ : Unit => 2) 2 1 f = Real.log 2) ∧
+    (∀ f : ℝ, 0 ≤ f → Real.log 2 ≤ g (fun _ : Unit => 1) (fun _ : Unit => 2) 2 1 f →
+      Real.log 2 ≤ ∑ _ : Unit, (1 : ℝ) * Real.log (2 - 1 + 2)) := by
+  constructor
+  · refine fee_exists (π := fun _ : Unit => 1) (n := fun _ : Unit => 2)
+      (W0 := 2) (c := 1) (fun _ => by norm_num)
+      (by norm_num) one_pos (by simp) ?_
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_unit,
+      nsmul_eq_mul, Nat.cast_one, one_mul]
+    exact Real.log_le_log (by norm_num) (by norm_num)
+  · intro f hf hacc
+    exact fee_needs (π := fun _ : Unit => 1) (n := fun _ : Unit => 2)
+      (W0 := 2) (c := 1) (fun _ => zero_le_one) (fun _ => by norm_num)
+      (by norm_num) hf hacc
+
+omit hπ hn hc in
+/-- Batch H NEGATIVE: dropping positive payoff in the same supplier
+model, with `n = 0` no nonnegative fee is acceptable. The fee cannot
+repair a committed cost when there is no payoff to pass through. -/
+theorem no_acceptable_fee_without_payoff_NEGATIVE :
+    ¬ ∃ f : ℝ, 0 ≤ f ∧ Real.log 2 ≤ g (fun _ : Unit => 1) (fun _ : Unit => 0) 2 1 f := by
+  rintro ⟨f, hf, hacc⟩
+  have hg : g (fun _ : Unit => 1) (fun _ : Unit => 0) 2 1 f = 0 := by
+    unfold g
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_unit,
+      nsmul_eq_mul, Nat.cast_one, one_mul, min_eq_left hf]
+    norm_num
+  rw [hg] at hacc
+  have hlog : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  linarith
+
+#print axioms SupplierFee.fee_witness_composition
+#print axioms SupplierFee.no_acceptable_fee_without_payoff_NEGATIVE
 
 end SupplierFee
 
