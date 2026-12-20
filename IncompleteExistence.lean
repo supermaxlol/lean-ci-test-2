@@ -579,13 +579,17 @@ theorem witness_exists_equilibrium :
     · have h2 : c ^ (-(2 : ℝ)) = (c ^ 2)⁻¹ := by
         rw [Real.rpow_neg hc.le, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
           Real.rpow_natCast]
-      simpa [h2] using (hasDerivAt_inv hc.ne').neg
+      have h := (hasDerivAt_inv hc.ne').neg
+      rw [neg_neg] at h
+      convert h using 1
+      · funext y; simp
+      · simp only [Matrix.cons_val_one, Matrix.head_cons]; exact h2
   refine ⟨fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num, by norm_num, by norm_num,
     fun i => by fin_cases i <;> norm_num,
     fun i => by fin_cases i <;> norm_num, hu,
-    exists_equilibrium ![(1 / 2 : ℝ), 1 / 2]
+    exists_equilibrium ![(1 / 2 : ℝ), 1 / 2] ![(1 : ℝ), 2]
       (fun s => by fin_cases s <;> norm_num) 0 1
       (fun s => by fin_cases s <;> norm_num)
       (fun s => by fin_cases s <;> norm_num) (by norm_num) (by norm_num)
@@ -628,7 +632,11 @@ theorem exists_equilibrium_NEGATIVE :
     · have h2 : c ^ (-(2 : ℝ)) = (c ^ 2)⁻¹ := by
         rw [Real.rpow_neg hc.le, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
           Real.rpow_natCast]
-      simpa [h2] using (hasDerivAt_inv hc.ne').neg
+      have h := (hasDerivAt_inv hc.ne').neg
+      rw [neg_neg] at h
+      convert h using 1
+      · funext y; simp
+      · simp only [Matrix.cons_val_one, Matrix.head_cons]; exact h2
   refine ⟨fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num,
     fun s => by fin_cases s <;> norm_num, by norm_num, by norm_num,
