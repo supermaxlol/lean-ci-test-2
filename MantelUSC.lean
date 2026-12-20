@@ -751,12 +751,20 @@ that necessity question, and composition of the witness with `mantel_debreu` on
 theorem stage316_negative_drop_hull_isCompact :
     ¬ IsCompact (Set.univ : Set ℝ) ∧
       ¬ IsCompact (convexHull ℝ (Set.univ : Set ℝ)) := by
-  refine ⟨not_isCompact_univ, ?_⟩
+  have hnc : ¬ IsCompact (Set.univ : Set ℝ) := by
+    intro h
+    obtain ⟨-, hb⟩ := Real.isCompact_iff_isClosed_bounded.mp h
+    obtain ⟨C, hC⟩ := hb.subset_closedBall (0 : ℝ)
+    have hmem := hC (Set.mem_univ (|C| + 1))
+    simp only [Metric.mem_closedBall, Real.dist_eq, sub_zero] at hmem
+    have : |C| + 1 ≤ |C| := le_trans (le_abs_self _) hmem
+    linarith
+  refine ⟨hnc, ?_⟩
   intro h
   have heq : convexHull ℝ (Set.univ : Set ℝ) = Set.univ :=
     Set.eq_univ_of_forall fun x => subset_convexHull ℝ _ (Set.mem_univ x)
   rw [heq] at h
-  exact not_isCompact_univ h
+  exact hnc h
 
 end MantelUSC
 
