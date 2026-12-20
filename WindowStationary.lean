@@ -1,7 +1,7 @@
 import LetacGeneral
 import IntermittentForgetting
 
-/-! Stage 619 (draft): a unique stationary share law, and convergence in law to it, when households contribute only
+/-! Stage 619: a unique stationary share law, and convergence in law to it, when households contribute only
 some of the time.
 
 Time is cut into windows of `D` periods. A window `b ∈ B` carries the returns `gW b s` and contributions `eW b s` for
@@ -22,7 +22,7 @@ The window map is `Tw b = next(·, b, D−1) ∘ … ∘ next(·, b, 0)`.
       carried by `K` (every stationary law is, by (ii)), and from every start in `K` the chain converges to `π` in law.
 
 This closes, in the bounded-gaps case, the item left on paper in stage 616. Unbounded gaps remain OPEN.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory Filter Finset

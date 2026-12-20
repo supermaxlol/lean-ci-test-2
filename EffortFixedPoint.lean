@@ -1,7 +1,7 @@
 import FixedPointTheorems.brouwer
 import EquilibriumContinuity
 
-/-! Stage 704 (draft): the within-period effort fixed point (681's open item).
+/-! Stage 704: the within-period effort fixed point (681's open item).
 
 In 681 contract values `m_j` are a state variable updated from realised payoffs: managers learn across dates. The
 open question was a within-period CONSISTENT value: contract values `m` set effort, effort and the date's
@@ -24,7 +24,7 @@ unique outcomes come from 490/522 uniqueness (`sel_unique` with `hinj`); closedn
 continuous equalities and weak inequalities of `SelEq` where state wealth is positive (as in 651).
 Not claimed: the instance check for every 507 setup in Lean (done on paper, as for 651); uniqueness without the
 contraction condition (multiple self-fulfilling effort levels are possible, as with 697's vote profiles).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open Set
 

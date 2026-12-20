@@ -38,13 +38,13 @@ regime, derived step at every date) whose constitution and access
 successors are exactly the backward-induction successors of the
 realised game. This is route (b) of the design with route (a)'s
 realised-share evaluation built into the definition; proving
-compatibility from the menu alone is false in general
-(`governed_clearing_can_fail`: adoption moves the constitution
-whether or not a constant-governance path clears, and Stage 1253
-`median_blocks_clearing` shows a decisive coalition refusing every
-distribution in the clearing range). The witness discharges
-compatibility at a concrete economy where adoption actually
-happens, so the principal theorem is not vacuous.
+compatibility from the menu alone is not derived. Adoption
+moves the constitution at the witness menu. A constant
+governance path is not governed there. That is
+`constant_governance_not_governed`. The median refusal is
+separate Stage 1253 content. It is not a clearing failure
+proof here. The witness discharges compatibility at a concrete
+economy where adoption happens.
 
 **Supplied:** parameters with validity, domain bounds with
 positive floors, the menu, agenda, rule, payoff channels and
@@ -56,7 +56,7 @@ and the value-sum identity at realised shares, per-date clearing
 identification and viability floors, and share consistency by
 definition.
 
-* `governed_equilibrium_exists` (principal): under validity,
+* `governed_equilibrium_from_supplied_compatibility_path` (principal): under validity,
   positive floors and `GovernedCompatibility`, a
   `GovernedEquilibrium` exists from the initial state, its
   governance path is subgame-perfect for the realised game, and
@@ -70,16 +70,20 @@ definition.
   spending equation at positive output, price at unit cost, the
   Stage 1254 viability floor, and subgame perfection of the
   governance path.
-* `governed_clearing_can_fail` (NEGATIVE): at the witness menu
-  the backward-induction successor adopts the challenger
-  constitution, so no constant-governance path is governed there;
-  and Stage 1253's median exhibit refuses every distribution in
-  `[3/4, 1]`. Compatibility is a real condition, not a formality.
-* `acceptance_tests_milestone3`: quantified headline legs of
-  Stages 1264–1269 in landed form — menu value multiplicity
-  (1264), backward induction (1266), majority cycle and
-  supermajority stability (1267), closure under safeguards
-  (1268/1269).
+* `governed_clearing_can_fail`. The name is legacy. It is kept
+  for compatibility. Its statement proves adoption. It also
+  restates the median refusal. It does not prove clearing
+  fails.
+* `constant_governance_not_governed` (NEGATIVE). The governed
+  witness moves constitution at date one. No governed
+  equilibrium from the witness start stays constant. Adoption
+  is forced there. Compatibility is a real condition.
+* `acceptance_tests_milestone3`. Headline legs of Stages 1264
+  to 1269 are bundled. Menu selection multiplicity is there.
+  Value multiplicity is conditional there. The median leg is
+  separate. Backward induction is there. Majority cycle and
+  supermajority stability are there. Closure under safeguards
+  is there.
 * `boundaries_milestone3` (NEGATIVE): retained opens bundled —
   agenda dependence (1266), majority cycle with no unbeaten
   constitution (1267), rule choice not itself chosen (1265),
@@ -110,7 +114,7 @@ technology, finite menu, supplied agenda/rule/channels, and the
 named compatibility hypothesis whose menu-only derivation is
 open. Infinite-horizon and stochastic governance, identity
 behind weights, metering truth and rule endogeneity remain open.
-Draft, not yet compiled; CI is the first compiler. Manifest,
+Integrated; CI compiles the library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Existence for arbitrary menus or agendas;
@@ -168,12 +172,12 @@ initial state — invariant domain, derived regime and derived step
 at every date, in Stage 1256's form — whose constitution and
 access successors before the horizon are exactly the Stage 1266
 backward-induction successors of the realised game. This is the
-one hypothesis joining governance to clearing: Stage 1253
-`median_blocks_clearing` shows it can fail for a menu whose
-decisive coalition refuses the clearing distribution, and
-`governed_clearing_can_fail` shows adoption moves the constitution
-regardless of clearing. It is stated, not hidden in a quantifier;
-`governed_witness` discharges it at a concrete economy. -/
+one hypothesis joining governance to clearing. The median
+refusal is separate Stage 1253 content. Adoption moves the
+constitution at the witness menu. Constant governance is not
+governed there. That is proved below. The hypothesis is stated
+plainly. `governed_witness` discharges it at a concrete
+economy. -/
 def GovernedCompatibility (par : ComputeEquilibriumParams I κ J)
     (b : InvariantDomainAndTruncation.DomainBounds)
     (game : GovernanceGame I)
@@ -231,10 +235,9 @@ economy generates. The constitution/access path is derived by
 backward induction, clearing is derived date by date (Stage
 1255), and shares are realised by definition — the only supplied
 governance objects are the menu, agenda, rule and channels inside
-`game`, plus compatibility, whose necessity in form is
-`governed_clearing_can_fail` and whose satisfiability is
-`governed_witness`. -/
-theorem governed_equilibrium_exists
+`game`, plus compatibility. Its satisfiability is `governed_witness`.
+Constant governance failure is proved below. -/
+theorem governed_equilibrium_from_supplied_compatibility_path
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (b : InvariantDomainAndTruncation.DomainBounds)
     (game : GovernanceGame I)
@@ -316,7 +319,7 @@ theorem governed_equilibrium_exists
   refine hval.trans (Finset.sum_congr rfl fun s _ => ?_)
   rfl
 
-#print axioms GovernedEconomyFinite.governed_equilibrium_exists
+#print axioms GovernedEconomyFinite.governed_equilibrium_from_supplied_compatibility_path
 
 omit [Nonempty I] in
 /-- **Identification along the governed path.** Each date before
@@ -628,16 +631,13 @@ theorem govSuccessor_witness (game : GovernanceGame (Fin 1))
       rw [ite_eq_right hcond]
 #print axioms GovernedEconomyFinite.govSuccessor_witness
 
-/-- **NEGATIVE: compatibility is not automatic.** At the witness
-menu the backward-induction successor adopts the challenger, so a
-path holding governance constant at the status quo — however well
-it clears — is not a governed equilibrium there; and Stage 1253's
-median coalition, decisive at quota `1/2`, strictly prefers the
-status-quo distribution `0` to every distribution in `[3/4, 1]`,
-so a menu whose clearing requires such a distribution admits no
-compatible path through that coalition's vote. Governed existence
-is conditional, and the condition is exhibited as necessary in
-form. -/
+/-- **Legacy name: adoption plus median refusal.** The name is
+kept for compatibility. The statement does not prove clearing
+fails. At the witness menu the successor adopts the challenger.
+The median coalition refuses distributions in the stated range.
+That median leg is Stage 1253 content. Constant governance
+failure is proved separately below. It uses the governed
+witness. -/
 theorem governed_clearing_can_fail :
     govSuccessor (realisedGame govGame
         (fun _ => EndogenousDateConsistency.witnessState)) 0 1
@@ -662,14 +662,12 @@ theorem governed_clearing_can_fail :
 
 open Classical in
 omit [DecidableEq J] in
-/-- **Acceptance tests for Milestone 3.** Quantified headline legs
-of Stages 1264–1269 in landed form: menu equilibrium selection is
-not unique at equal value (1264); backward induction exists and
-is subgame-perfect at every in-menu start (1266); majority cycles
-with no unbeaten constitution while a status-quo supermajority
-stabilises (1267); and a closed access regime is excluded from
-the safeguarded menu under an entry floor (1268/1269). The worked
-example is `governed_witness`. -/
+/-- **Acceptance tests for Milestone 3.** Menu selection is not
+unique. Value multiplicity is conditional. The median leg is
+separate Stage 1253 content. Backward induction is
+subgame-perfect at in-menu starts. Majority cycles have no
+unbeaten constitution. A supermajority stabilises. Closed
+access is excluded under an entry floor. -/
 theorem acceptance_tests_milestone3 :
     (∀ (par : ComputeEquilibriumParams I κ J)
         (b : InvariantDomainAndTruncation.DomainBounds)
@@ -742,7 +740,11 @@ theorem acceptance_tests_milestone3 :
       r ∉ (ConstitutionalSafeguards.safeguardedMenu menu
         sg).accessRegimes) := by
   refine ⟨fun par b menu c r eq =>
-      ConstitutionMenu.menu_value_not_unique par b menu c r eq,
+      ⟨(ConstitutionMenu.selection_multiplicity_value_conditional
+        par b menu c r eq).1,
+       (ConstitutionMenu.selection_multiplicity_value_conditional
+        par b menu c r eq).2,
+       GovernanceFeedbackAndAmendment.median_blocks_clearing⟩,
     fun game c0 r0 hc0 hr0 =>
       (backward_induction_exists game c0 r0 hc0 hr0).2.1,
     AmendmentCycles.majority_cycle,
@@ -766,7 +768,8 @@ chosen — majority and supermajority disagree on the same exhibit
 and a decisive median coalition refuses every distribution in the
 clearing range (1253). Agenda power, rule choice, payoff
 channels, identity behind weights, closure without safeguards,
-safeguard fragility, value multiplicity, infinite-horizon and
+safeguard fragility, conditional value multiplicity,
+  infinite-horizon and
 stochastic governance, and metering truth remain supplied or
 open; the milestone name is claimed only with this list attached. -/
 theorem boundaries_milestone3 :
@@ -848,7 +851,7 @@ economy — unit stocks, labour `1/4`, compute quantity `1`, output
 `4`, full ownership — extended to the two-constitution witness
 menu. The challenger is adopted at date `0` through the
 distribution channel, clearing holds at both dates, shares are
-realised, and every hypothesis of `governed_equilibrium_exists`
+realised, and every hypothesis of `governed_equilibrium_from_supplied_compatibility_path`
 holds: validity, positive floors, and compatibility of the path
 that steps from the status quo to the challenger state and rests
 there. Governance actually moves, so the loop is tested; Stage
@@ -1270,7 +1273,7 @@ theorem governed_witness :
       rw [hpath1 2 (by norm_num), hsucc1]
       exact ⟨rfl, rfl⟩
   obtain ⟨ge, hge0, hspe, -⟩ :=
-    governed_equilibrium_exists stationaryParams hV witnessBounds
+    governed_equilibrium_from_supplied_compatibility_path stationaryParams hV witnessBounds
       govGame witnessState (by norm_num [witnessBounds])
       (by norm_num [witnessBounds]) hcomp
   have hgov1 : (ge.eq.state 1).constitution = govC1 := by
@@ -1298,5 +1301,61 @@ theorem governed_witness :
   norm_num [govC0, govC1, witnessState] at hv
 
 #print axioms GovernedEconomyFinite.governed_witness
+
+/-- **NEGATIVE: constant governance is not governed.** The
+governed witness moves constitution at date one. That leg uses
+`governed_witness`. The universal leg is at the witness game
+and witness state. Every governed equilibrium from that start
+adopts the challenger at date one. None stays at the status
+quo constitution. This does not prove clearing fails. It
+proves constant governance fails there. -/
+theorem constant_governance_not_governed :
+    (∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (game : GovernanceGame (Fin 1))
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1))
+      (ge : GovernedEquilibrium (P := Unit) par b game),
+      ge.eq.state 0 = s0 ∧
+      (ge.eq.state 0).constitution = govC0 ∧
+      (ge.eq.state 1).constitution = govC1 ∧
+      (ge.eq.state 1).constitution
+        ≠ (ge.eq.state 0).constitution) ∧
+    ∀ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (ge : GovernedEquilibrium (P := Unit) par b govGame),
+      ge.eq.state 0 = EndogenousDateConsistency.witnessState →
+      (ge.eq.state 1).constitution = govC1 ∧
+      ¬ ∀ t : ℕ, (ge.eq.state t).constitution = govC0 := by
+  obtain ⟨par, V, b, game, s0, -, -, -, ge, hge0, hconst0,
+    hconst1, hne, -, -⟩ := governed_witness
+  refine ⟨⟨par, V, b, game, s0, ge, hge0, hconst0, hconst1,
+    hne⟩, ?_⟩
+  intro par b ge hstart
+  have hgov1 : (ge.eq.state 1).constitution = govC1 := by
+    have h := (ge.governance 1 (by norm_num [govGame])).1
+    rw [hstart] at h
+    have hpathgov : (govPath (realisedGame govGame ge.eq.state)
+          EndogenousDateConsistency.witnessState.constitution
+          EndogenousDateConsistency.witnessState.access 1).1
+        = govC1 := by
+      have hx1 : EndogenousDateConsistency.witnessState.x
+          = fun _ => 1 := rfl
+      have hsucc := (govSuccessor_witness govGame ge.eq.state
+        0 1 rfl rfl rfl (by rw [hstart]; exact hx1)).1
+      show (govSuccessor (realisedGame govGame ge.eq.state)
+          0 1 govC0 govR0).1 = govC1
+      rw [hsucc]
+    rw [hpathgov] at h
+    exact h
+  refine ⟨hgov1, fun hconstant => ?_⟩
+  have h1 := hconstant 1
+  rw [hgov1] at h1
+  have hv := congrArg
+    ComputeConstitutionalAmendments.Constitution.version h1
+  norm_num [govC0, govC1] at hv
+
+#print axioms GovernedEconomyFinite.constant_governance_not_governed
 
 end GovernedEconomyFinite

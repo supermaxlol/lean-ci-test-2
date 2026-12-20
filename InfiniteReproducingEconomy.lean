@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
 -/
 import InfiniteCapstone
+import CanonicalEconomicState
+import DeterministicEndogenousEquilibrium
+import EndogenousStationaryConvergence
 
 /-!
 # Infinite reproducing economy (Stage 1331)
@@ -63,32 +66,28 @@ tuple; the forever-viability criterion is Stage 1275's,
 quantified over budgets — joining a budget to the path's dated
 stocks is still not a landed identification and is not asserted.
 
-**Interface hypotheses for Stages 1317, 1321, 1330.** Those
-drafts are not imported, because their signatures are not fixed
-here; the obligations this stage needs from them are named
-instead, as supplied `Prop` fields of the structure:
-`canonical1317` (Stage 1317 canonical-state coherence of this
-economy's states), `deterministic1321` (Stage 1321 same-tuple
-deterministic legs, including household KKT binding), and
-`convergence1330` (Stage 1330 derived-basin convergence, with
-basin regularity derived rather than supplied). They are
-hypotheses carried by the economy and passed through by the
-headline, never conclusions. When those stages integrate, each
-field is instantiated by that stage's statement and discharged
-by its theorem; until then the content of each field is exactly
-what the constructor's caller supplies, and the witness below
-instantiates all three with concrete statements proved at the
-witness economy, so none is vacuous there. In particular the
-Stage 1274 basin regularity clauses inside `InfiniteAssumptions`
-remain supplied at general parameters: deriving them is Stage
-1330's obligation, recorded here as `convergence1330`, not
-discharged here.
+**Interface obligations for Stages 1317, 1321 and 1330 are OPEN.**
+No free `Prop` field carries them, and no headline concludes them:
+the structure carries no `canonical1317`, `deterministic1321` or
+`convergence1330` field. Those stages are imported and composed in
+`composition_1317_1321_1330` below, which applies named theorems of
+the three imported stages at this economy: Stage 1317
+`inDomain_ofEndogenous` and `projections_roundtrip` at the infinite
+path (conditional on coherence of the canonical lift, which is not
+derived), Stage 1321 `same_tuple_legs` at the finite restriction,
+transported to the infinite tuple by path equality, and Stage 1330
+`endogenous_stationary_converges` for a `DerivedBasin` whose paths
+are this economy's paths (existence of such a derived basin for a
+general basin path is not derived and remains OPEN). The composition
+does not discharge the three interface obligations. In particular
+the Stage 1274 basin regularity clauses inside `InfiniteAssumptions`
+remain supplied at general parameters: deriving them is Stage 1330's
+obligation, not discharged here.
 
 **Results.**
 
 * `InfiniteReproducingEconomy` and `ofAssumptions`: the one
-  economy and its construction from Stage 1276 assumptions plus
-  the three named interface hypotheses.
+  economy and its construction from Stage 1276 assumptions.
 * `finite_restriction_eq_infinite`: every finite equilibrium's
   state, selection, price and projection paths equal the
   infinite paths at every date; horizons agree with each other
@@ -110,10 +109,13 @@ discharged here.
 * `viability_criterion`: forever-viability iff the cumulative
   criterion, and the exact-reserve criterion, quantified over
   budgets (Stage 1275). Budget-to-stocks joining not asserted.
-* `infinite_reproducing_economy` (headline): all of the above
+* `supplied_infinite_economy_projection_bundle` (headline): all of the above
   for one economy, with derived transversality, fundamental
-  claim value under the pricing hypothesis, and the three
-  interface hypotheses passed through as hypotheses.
+  claim value under the pricing hypothesis. It concludes no
+  Stage 1317, 1321 or 1330 interface obligation.
+* `composition_1317_1321_1330`: imported-stage composition at
+  this economy, as described above. Conditional where stated;
+  the three interface obligations remain OPEN.
 * `boundaries_negative` (NEGATIVE): the price on this tuple is
   the unit-cost pin at every date and nothing else; accumulation
   without stationarity does not imply exact replacement, by
@@ -126,16 +128,21 @@ discharged here.
   cash-flow concentration.
 * `acceptance_tests`: the acceptance table in theorem form —
   finite equals infinite, same-tuple legs, limit, ownership and
-  viability legs, transversality, interfaces — for one economy.
+  viability legs and transversality, for one economy.
 * `infinite_reproducing_witness` (non-vacuity): the Stage
   1256/1273 stationary witness economy — unit stocks, derived
   labour `1 / 4`, compute quantity `1`, output `4` — with the
-  constant basin satisfies every field, the three interface
-  hypotheses instantiated by concrete proved statements, and
-  the headline applies there. The ownership regime hypotheses
+  constant basin satisfies every field, and the headline applies
+  there. The ownership regime hypotheses
   are the named exception, as in Stage 1276.
 
-**Built on.** Stage 1276 (`InfiniteAssumptions`,
+**Built on.** Stage 1317 (`CanonicalEconomicState`,
+`inDomain_ofEndogenous`, `projections_roundtrip`), Stage 1321
+(`DeterministicEndogenousEquilibrium.same_tuple_legs`,
+`settlementCash`, `investmentCash`), Stage 1330
+(`EndogenousStationaryConvergence.DerivedBasin`,
+`endogenous_stationary_converges`), Stage 1276
+(`InfiniteAssumptions`,
 `basinEquilibrium`, `basin_shares_eq_sharePath`,
 `boundaries_m5`), Stage 1273 (`StationaryIntegrated`,
 `projState`, `stationary_balances`, `stationary_witness`),
@@ -152,11 +159,9 @@ derived clearing), Stage 1248 (labour fixed point), Stage 1251
 the infinite path and the stationary limit at the same tuple,
 in the slack regime at the unit-cost price pin, identical
 operator technology, fixed menu, supplied stationary point and
-basin, grant-regime ownership leg, budget-quantified viability
-leg, and the three named interface hypotheses for Stages 1317,
-1321 and 1330. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
-confirmation.
+basin, grant-regime ownership leg and budget-quantified viability
+leg. The Stage 1317, 1321 and 1330 interface obligations are OPEN
+and are not concluded by any headline here.
 
 **Not claimed.** Existence of a stationary point or basin at
 general parameters; basin regularity derived from choices
@@ -181,11 +186,9 @@ variable {I κ J P : Type*} [Fintype I] [DecidableEq I] [Fintype κ]
   [Fintype J] [DecidableEq J] [Nonempty I] [Nonempty J]
 
 /-- **One economy.** Stage 1276 assumptions, the infinite
-equilibrium on the basin paths, a finite equilibrium at every
-horizon on literally the infinite paths, and the three named
-interface hypotheses for Stages 1317, 1321 and 1330 as supplied
-`Prop` fields with their proofs. Each field carries its own
-type on its own line. -/
+equilibrium on the basin paths, and a finite equilibrium at every
+horizon on literally the infinite paths. No free `Prop` field
+carries the Stage 1317, 1321 or 1330 interface obligations. -/
 structure InfiniteReproducingEconomy where
   A : InfiniteCapstone.InfiniteAssumptions
     (I := I) (κ := κ) (J := J) (P := P)
@@ -197,12 +200,6 @@ structure InfiniteReproducingEconomy where
   finite_state : ∀ T : ℕ, (finite T).state = inf.state
   finite_sel : ∀ T : ℕ, (finite T).sel = inf.sel
   finite_price : ∀ T : ℕ, (finite T).price = inf.price
-  canonical1317 : Prop
-  canonical1317_holds : canonical1317
-  deterministic1321 : Prop
-  deterministic1321_holds : deterministic1321
-  convergence1330 : Prop
-  convergence1330_holds : convergence1330
 
 
 namespace InfiniteReproducingEconomy
@@ -211,16 +208,10 @@ namespace InfiniteReproducingEconomy
 is Stage 1276 `basinEquilibrium`; each finite object is Stage
 1271 `infinite_restricts_finite` applied to it, so the finite
 paths are the infinite paths by the restriction theorem, not by
-a coherence assumption. The three interface hypotheses are
-supplied by the caller and carried unchanged. -/
+a coherence assumption. -/
 def ofAssumptions
     (A : InfiniteCapstone.InfiniteAssumptions
-      (I := I) (κ := κ) (J := J) (P := P))
-    (canonical1317 : Prop) (deterministic1321 : Prop)
-    (convergence1330 : Prop)
-    (hcanonical : canonical1317)
-    (hdeterministic : deterministic1321)
-    (hconvergence : convergence1330) :
+      (I := I) (κ := κ) (J := J) (P := P)) :
     InfiniteReproducingEconomy (I := I) (κ := κ) (J := J)
       (P := P) where
   A := A
@@ -239,12 +230,6 @@ def ofAssumptions
   finite_price := fun (T : ℕ) => (Classical.choose_spec
     (FiniteToInfinite.infinite_restricts_finite A.par A.menu A.b
       (InfiniteCapstone.basinEquilibrium A) T)).2.2
-  canonical1317 := canonical1317
-  canonical1317_holds := hcanonical
-  deterministic1321 := deterministic1321
-  deterministic1321_holds := hdeterministic
-  convergence1330 := convergence1330
-  convergence1330_holds := hconvergence
 
 #print axioms InfiniteReproducingEconomy.ofAssumptions
 
@@ -539,11 +524,9 @@ the stationary tuple where both replacements are exact;
 transversality holds for every type and claim price equals
 fundamental value under the named pricing hypothesis; the
 grant-regime ownership limit is the stationary shares; the
-viability criterion holds quantified over budgets; and the
-three interface hypotheses for Stages 1317, 1321 and 1330 are
-passed through as hypotheses, with exactly the content the
-economy carries. -/
-theorem infinite_reproducing_economy
+viability criterion holds quantified over budgets. No Stage 1317,
+1321 or 1330 interface obligation is concluded. -/
+theorem supplied_infinite_economy_projection_bundle
     (E : InfiniteReproducingEconomy (I := I) (κ := κ) (J := J)
       (P := P)) :
     (∀ (T t : ℕ), (E.finite T).state t = E.inf.state t ∧
@@ -605,9 +588,7 @@ theorem infinite_reproducing_economy
       ∃ ss : I → ℝ, VotedOwnership.Simplex ss ∧
         ss = E.A.st.sStar.x ∧
         ∀ i : I, (1 - lam) * γ / (Fintype.card I : ℝ)
-            / (1 + γ) ≤ ss i ∧ 0 < ss i) ∧
-    E.canonical1317 ∧ E.deterministic1321 ∧
-    E.convergence1330 := by
+            / (1 + γ) ≤ ss i ∧ 0 < ss i) := by
   have hfin := (finite_restriction_eq_infinite E).1
   have hlim := limit_is_stationary_tuple E
   refine ⟨fun (T t : ℕ) =>
@@ -636,11 +617,98 @@ theorem infinite_reproducing_economy
         (ownership_grant_limit E γ lam hγ hl0 hl1 hγt hlamt
           hid).choose_spec.2.2.2.1,
         (ownership_grant_limit E γ lam hγ hl0 hl1 hγt hlamt
-          hid).choose_spec.2.2.2.2⟩,
-    E.canonical1317_holds, E.deterministic1321_holds,
-    E.convergence1330_holds⟩
+          hid).choose_spec.2.2.2.2⟩⟩
 
-#print axioms InfiniteReproducingEconomy.infinite_reproducing_economy
+#print axioms InfiniteReproducingEconomy.supplied_infinite_economy_projection_bundle
+
+omit [Nonempty I] in
+/-- **Composition with Stages 1317, 1321 and 1330 at this
+economy.** Three imported theorems applied to the one economy,
+not cited beside it. Stage 1317: at every date, a canonical lift
+of the infinite state at a supplied register and claims vector
+that is coherent lies in the Stage 1317 domain and projects back
+to the infinite state (`inDomain_ofEndogenous`,
+`projections_roundtrip`, with domain membership from the
+economy). Coherence of the lift is a hypothesis: deriving
+register and claims for this path is OPEN. Stage 1321: at every
+date, settlement cash equals investment cash at the infinite
+tuple and funding holds with settlement as its compute leg,
+by Stage 1321 `same_tuple_legs` applied to the finite
+restriction at horizon `t + 1` and transported along the path
+equalities. Stage 1330: for any `DerivedBasin` at the stationary
+tuple whose state and selection paths are this economy's paths,
+goods capital converges at geometric rate, the allocation
+converges to the stationary allocation, and any positive
+convergent reduced path limits at the stationary stock
+(`endogenous_stationary_converges`). Existence of such a
+`DerivedBasin` for a general basin path is OPEN. This theorem
+does not discharge the Stage 1317, 1321 and 1330 interface
+obligations; those remain OPEN. -/
+theorem composition_1317_1321_1330
+    (E : InfiniteReproducingEconomy (I := I) (κ := κ) (J := J)
+      (P := P)) :
+    (∀ (t : ℕ)
+        (r : ComputeAssetRegister.Register J) (c : I → ℝ),
+      CanonicalEconomicState.Coherent
+          (CanonicalEconomicState.ofEndogenous
+            (E.inf.state t) r c t) →
+      CanonicalEconomicState.InDomain E.A.par E.A.menu E.A.b
+          (CanonicalEconomicState.ofEndogenous
+            (E.inf.state t) r c t) ∧
+      CanonicalEconomicState.projectEndogenous
+          (CanonicalEconomicState.ofEndogenous
+            (E.inf.state t) r c t) = E.inf.state t) ∧
+    (∀ t : ℕ,
+      DeterministicEndogenousEquilibrium.settlementCash
+          E.A.par (E.inf.state t) (E.inf.sel t)
+        = DeterministicEndogenousEquilibrium.investmentCash
+            E.A.par (E.inf.state t) (E.inf.sel t) ∧
+      FirmComputeInvestmentFunding.Funding
+        (savingsAt E.A.par (E.inf.state t) (E.inf.sel t))
+        (E.inf.sel t).retained (E.inf.sel t).alloc
+        (DeterministicEndogenousEquilibrium.settlementCash
+          E.A.par (E.inf.state t) (E.inf.sel t))) ∧
+    (∀ D : EndogenousStationaryConvergence.DerivedBasin
+        E.A.par E.A.menu E.A.b E.A.st,
+      D.state = E.inf.state → D.sel = E.inf.sel →
+      (∀ t : ℕ, |(E.inf.state t).K - E.A.st.sStar.K|
+          ≤ D.q ^ t * |(E.inf.state 0).K - E.A.st.sStar.K|) ∧
+      Tendsto (fun t => D.alloc ((E.inf.state t).K)) atTop
+        (𝓝 E.A.st.sel.alloc) ∧
+      E.A.st.sel.alloc = E.A.par.δ * E.A.st.sStar.K ∧
+      (∀ (k : ℕ → ℝ) (L : ℝ), 0 < L →
+        (∀ t : ℕ, k (t + 1)
+          = IntegratedConvergence.reducedMap E.A.par D.alloc
+              (k t)) →
+        Tendsto k atTop (𝓝 L) → L = E.A.st.sStar.K)) := by
+  refine ⟨fun t r c hcoh => ⟨?_, ?_⟩, fun t => ?_,
+    fun D hstate hsel => ?_⟩
+  · exact CanonicalEconomicState.inDomain_ofEndogenous
+      E.A.par E.A.menu E.A.b (E.inf.state t) r c t
+      (E.inf.inDomain t) hcoh
+  · exact (CanonicalEconomicState.projections_roundtrip
+      (E.inf.state t) r c t
+      (CanonicalEconomicState.ofEndogenous
+        (E.inf.state t) r c t)).1
+  · have hlegs := DeterministicEndogenousEquilibrium.same_tuple_legs
+      E.A.par E.A.V E.A.menu E.A.b (t + 1) ⟨E.finite (t + 1)⟩
+      E.A.hbK E.A.hbKc t (Nat.lt_succ_self t)
+    have hstate : (E.finite (t + 1)).state t = E.inf.state t := by
+      rw [E.finite_state (t + 1)]
+    have hsel : (E.finite (t + 1)).sel t = E.inf.sel t := by
+      rw [E.finite_sel (t + 1)]
+    rw [hstate, hsel] at hlegs
+    exact ⟨hlegs.2.1, hlegs.2.2.1⟩
+  · have hconv :=
+      EndogenousStationaryConvergence.endogenous_stationary_converges
+        E.A.par E.A.menu E.A.b E.A.st D
+    rw [hstate, hsel] at hconv
+    exact ⟨hconv.2.2.2.2.2.2.2.2.2.2.1,
+      hconv.2.2.2.2.2.2.2.2.2.2.2.1,
+      hconv.2.2.2.2.2.2.2.2.2.2.2.2.1,
+      hconv.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+#print axioms InfiniteReproducingEconomy.composition_1317_1321_1330
 
 omit [DecidableEq J] [Nonempty I] in
 /-- **Boundaries (NEGATIVE).** The price on this tuple is the
@@ -715,8 +783,6 @@ theorem acceptance_tests
         BddAbove (Set.range fun t =>
           -(∑ s ∈ Finset.range t, f s)) ∧
           ViabilityForever.prefixDeficit f ≤ R) ∧
-    E.canonical1317 ∧ E.deterministic1321 ∧
-    E.convergence1330 ∧
     ¬ Tendsto
         (fun t => ComputeCapacityCycles.cycleK (1 / 2)
           (2 - 1 / 2) 1 2 t) atTop (𝓝 1) := by
@@ -725,10 +791,8 @@ theorem acceptance_tests
     (same_tuple_legs E 0).1, (same_tuple_legs E 0).2.1,
     (limit_is_stationary_tuple E).1,
     (limit_is_stationary_tuple E).2.2.2.2.2.2.2.2.2.2.1,
-    (infinite_reproducing_economy E).2.2.2.2.2.2.2.1,
+    (supplied_infinite_economy_projection_bundle E).2.2.2.2.2.2.2.1,
     (viability_criterion E).2,
-    E.canonical1317_holds, E.deterministic1321_holds,
-    E.convergence1330_holds,
     (boundaries_negative E).2.2.2.1⟩
 
 #print axioms InfiniteReproducingEconomy.acceptance_tests
@@ -758,9 +822,7 @@ theorem infinite_reproducing_witness :
         (E.finite T).sel t = E.inf.sel t ∧
         (E.finite T).price t = E.inf.price t) ∧
       Tendsto (fun t => (E.inf.state t).K) atTop (𝓝 1) ∧
-      Tendsto (fun t => (E.inf.state t).Kc) atTop (𝓝 1) ∧
-      E.canonical1317 ∧ E.deterministic1321 ∧
-      E.convergence1330 := by
+      Tendsto (fun t => (E.inf.state t).Kc) atTop (𝓝 1) := by
   obtain ⟨par, V, menu, b, st, hbK, hbKc, -, hL, hCqty, hY, hK,
     hKc, -⟩ := StationaryIntegratedPath.stationary_witness
   have hδ0 : 0 < par.δ := V.toValid.hδ
@@ -827,32 +889,36 @@ theorem infinite_reproducing_witness :
   let E : InfiniteReproducingEconomy (I := Fin 1)
       (κ := Fin 1) (J := Fin 1) (P := Unit) :=
     ofAssumptions A
-      ((StationaryIntegratedPath.projState st.sStar).1 = 1 ∧
-        (StationaryIntegratedPath.projState st.sStar).2.1 = 1)
-      (∀ t : ℕ, DerivedRegime par b (B.state t) (B.sel t) ∧
-        Step' par (B.sel t) (B.state t) (B.state (t + 1)))
-      (Tendsto (fun t => (B.state t).K) atTop (𝓝 1) ∧
-        Tendsto (fun t => (B.state t).Kc) atTop (𝓝 1))
-      ⟨hK, hKc⟩
-      (fun _ => ⟨st.regime, st.step_self⟩)
-      ⟨by
-        show Tendsto (fun _ : ℕ => st.sStar.K) atTop (𝓝 1)
-        rw [hK]
-        exact tendsto_const_nhds,
-       by
-        show Tendsto (fun _ : ℕ => st.sStar.Kc) atTop (𝓝 1)
-        rw [hKc]
-        exact tendsto_const_nhds⟩
   have hlim := limit_is_stationary_tuple E
   refine ⟨E, hL, hK, hKc, hCqty, hY,
-    (infinite_reproducing_economy E).1, ?_, ?_,
-    E.canonical1317_holds, E.deterministic1321_holds,
-    E.convergence1330_holds⟩
+    (supplied_infinite_economy_projection_bundle E).1, ?_, ?_⟩
   · have hKlim := hlim.1
     rwa [show E.A.st.sStar.K = 1 from hK] at hKlim
   · have hKclim := hlim.2.1
     rwa [show E.A.st.sStar.Kc = 1 from hKc] at hKclim
 
 #print axioms InfiniteReproducingEconomy.infinite_reproducing_witness
+
+/-- **Headline witness. OPEN multi-agent witness.** Applying
+`supplied_infinite_economy_projection_bundle` at the concrete
+economy gives finite restrictions equal to the infinite path at
+every horizon and date. Labour is `1 / 4`. Goods capital tends
+to `1`. The witness has one household type. A multi-agent
+witness is OPEN. The label stays PARTIAL. -/
+theorem infinite_reproducing_economy_witness :
+    ∃ E : InfiniteReproducingEconomy (I := Fin 1)
+        (κ := Fin 1) (J := Fin 1) (P := Unit),
+      E.A.st.sel.L = 1 / 4 ∧
+      (∀ (T t : ℕ), (E.finite T).state t = E.inf.state t ∧
+        (E.finite T).sel t = E.inf.sel t ∧
+        (E.finite T).price t = E.inf.price t) ∧
+      Tendsto (fun t => (E.inf.state t).K) atTop (𝓝 1) := by
+  obtain ⟨E, hL, -, -, -, -, -, hlimK, -⟩ :=
+    infinite_reproducing_witness
+  exact ⟨E, hL,
+    (supplied_infinite_economy_projection_bundle E).1, hlimK⟩
+
+#print axioms
+  InfiniteReproducingEconomy.infinite_reproducing_economy_witness
 
 end InfiniteReproducingEconomy

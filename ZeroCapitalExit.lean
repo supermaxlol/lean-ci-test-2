@@ -122,7 +122,7 @@ invariance with signed incidence, threshold iteration, and the
 NEGATIVE transports. Supplied throughout: constitution and menu
 behind `lam`, identity assignment, prices and returns, the
 threshold sequence `H`, and successor adequacy (Stage 1254).
-Draft, not yet compiled; CI is the first compiler. Manifest,
+Integrated; CI compiles the library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Population entry or exit of types; that the
@@ -534,6 +534,56 @@ theorem zero_exit_witness :
   · norm_num [Finset.sum_fin_eq_sum_range, Finset.sum_range_succ]
 
 #print axioms ZeroCapitalExit.zero_exit_witness
+
+
+/-- **Floor exit witness.** Two types start at shares zero and
+one. Issuance is one. The rule is one half. Saving is zero.
+The concrete witness economy supplies rent and mass.
+The headline floor and positive dividend hold. -/
+theorem floor_exit_limit_witness :
+    ∃ (par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+        (Fin 2) (Fin 1) (Fin 1))
+      (s : DynamicComputeEquilibriumState.DynamicState (Fin 2) Unit),
+      (∀ t, (1 - (1 / 2 : ℝ)) * 1 / (Fintype.card (Fin 2) : ℝ)
+          / (1 + 1)
+        ≤ ConstrainedShares.pathK 1 (1 / 2) (fun _ => fun _ => 0)
+          ![0, 1] (t + 1) 0)
+      ∧ ¬ Filter.Tendsto
+          (fun t => ConstrainedShares.pathK 1 (1 / 2)
+            (fun _ => fun _ => 0) ![0, 1] t 0)
+          Filter.atTop (𝓝 0)
+      ∧ 0 < EndogenousLabourAndHours.dividendIncome par s
+          (1 / 4) 1 0 := by
+  let par : DynamicComputeEquilibriumState.ComputeEquilibriumParams
+      (Fin 2) (Fin 1) (Fin 1) :=
+    ⟨⟨fun _ => 1 / 2, fun _ => 2, fun _ => 0, fun _ => 1 / 2, 0, 8,
+        1 / 4, 1 / 2, 1 / 2, 0, 0, 1, fun _ => 1⟩,
+      1 / 4, 1 / 2, 0, 0, 1 / 4, 2, 1, 1, fun _ => 1 / 2,
+      fun _ => 1, fun _ => 1, 0⟩
+  let s : DynamicComputeEquilibriumState.DynamicState (Fin 2) Unit :=
+    ⟨1, 1,
+      ConstrainedShares.pathK 1 (1 / 2) (fun _ => fun _ => 0)
+        ![0, 1] 1,
+      fun _ => 1 / 4,
+      DynamicComputeEquilibriumState.witnessStateFin1.budget,
+      DynamicComputeEquilibriumState.witnessStateFin1.constitution,
+      ⟨∅, ∅, 1 / 2, 0⟩,
+      DynamicComputeEquilibriumState.witnessStateFin1.book⟩
+  have hrent : 0 < ComputeAugmentedProduction.rentC par.A par.α
+      par.γ s.K (1 / 4) 1 * s.K := by
+    have h := ComputeAugmentedProduction.prices_pos par.A par.α par.γ
+      s.K (1 / 4) 1 (by norm_num [par]) (by norm_num [par])
+      (by norm_num [par]) (by norm_num [par])
+      (by norm_num [s]) (by norm_num) (by norm_num)
+    exact mul_pos h.1 (by norm_num [s])
+  have h := floor_exit_limit (I := Fin 2) 1 (1 / 2)
+    (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => 0) ![0, 1] (fun _ => by norm_num)
+    (by intro j; fin_cases j <;> norm_num) 0 (by norm_num)
+    par s (1 / 4) 1 rfl hrent (by norm_num [par])
+  exact ⟨par, s, h.1, h.2.1, h.2.2.1⟩
+
+#print axioms ZeroCapitalExit.floor_exit_limit_witness
 
 end ZeroCapitalExit
 

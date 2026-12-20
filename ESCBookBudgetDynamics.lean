@@ -119,8 +119,7 @@ the constitution), event truth and dispute outcomes remain supplied
 — metering truth is open, and the false-settled leg is priced, not
 eliminated — and the successor serviceable slice is an interface
 field whose generation from dispatch and replacement is Stage
-1250/1254 content. Draft, not yet compiled; CI is the first
-compiler. Manifest, lakefile and axiom-log entries follow CI
+1250/1254 content. Integrated; CI compiles the library. Manifest, lakefile and axiom-log entries follow CI
 confirmation.
 
 **Not claimed.** That recognition is truth; that `ψ` is derived
@@ -739,6 +738,95 @@ theorem regressions {P : Type*}
         f).1⟩
 
 #print axioms ESCBookBudgetDynamics.regressions
+
+
+/-- **Cumulative solvency witness.** Zero stocks and zero
+clearing quantities satisfy every policy hypothesis.
+The headline gives solvency at every horizon. -/
+theorem cumulative_solvency_witness :
+    ∀ T, (budgetOf (J := Fin 1)
+      (⟨0, 0, 0, 0, fun _ => 1, [], DisputeFinality.init⟩ :
+        DatedStocks (Fin 1))
+      (fun _ => 0)
+      (fun _ => (⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        fun _ => 1, [], DisputeFinality.init⟩ :
+        ClearingQuantities (Fin 1)))).Solvent T := by
+  have h := cumulative_solvency
+    (s0 := (⟨0, 0, 0, 0, fun _ => 1, [], DisputeFinality.init⟩ :
+      DatedStocks (Fin 1)))
+    (ψ := fun _ => 0)
+    (q := fun _ => (⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      fun _ => 1, [], DisputeFinality.init⟩ :
+      ClearingQuantities (Fin 1)))
+    (by norm_num) (by norm_num) (by norm_num) ?_
+  · exact h.2
+  · intro t
+    have hpath : ∀ n, (stocksPath
+        (⟨0, 0, 0, 0, fun _ => 1, [], DisputeFinality.init⟩ :
+          DatedStocks (Fin 1)) (fun _ => 0)
+        (fun _ => (⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          fun _ => 1, [], DisputeFinality.init⟩ :
+          ClearingQuantities (Fin 1))) n).reserve = 0 ∧
+        (stocksPath
+        (⟨0, 0, 0, 0, fun _ => 1, [], DisputeFinality.init⟩ :
+          DatedStocks (Fin 1)) (fun _ => 0)
+        (fun _ => (⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          fun _ => 1, [], DisputeFinality.init⟩ :
+          ClearingQuantities (Fin 1))) n).cash = 0 ∧
+        (stocksPath
+        (⟨0, 0, 0, 0, fun _ => 1, [], DisputeFinality.init⟩ :
+          DatedStocks (Fin 1)) (fun _ => 0)
+        (fun _ => (⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          fun _ => 1, [], DisputeFinality.init⟩ :
+          ClearingQuantities (Fin 1))) n).escrow = 0 := by
+      intro n
+      induction n with
+      | zero => exact ⟨rfl, rfl, rfl⟩
+      | succ n ih =>
+        refine ⟨?_, ?_, ?_⟩ <;>
+          simp [stocksPath, stepStocks, budgetLinesOf, netOf, ih.1,
+            ih.2.1, ih.2.2]
+    obtain ⟨hr, hc, he⟩ := hpath t
+    have hnet : netOf (budgetLinesOf 0
+        (⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          fun _ => 1, [], DisputeFinality.init⟩ :
+          ClearingQuantities (Fin 1))) = 0 := by
+      show (0 * 0 * 0 + 0) + 0 + 0 - 0 - 0 * 0 - 0 - 0 - 0 = 0
+      norm_num
+    refine ⟨by rw [hnet]; norm_num, by rw [hr]; norm_num,
+      by rw [hr, hc, hnet]; norm_num, by rw [he]; norm_num⟩
+
+#print axioms ESCBookBudgetDynamics.cumulative_solvency_witness
+
+omit [Fintype J] in
+/-- **NEGATIVE: `hdraw` cannot be dropped.** Every other
+hypothesis of `solvency_preserved` holds at the exhibited
+stocks and quantities. The reserve draw is `5`. Opening reserve
+plus reserve inflow is `0`. Successor reserve is `-5`. Reserve
+solvency fails without the draw bound. -/
+theorem solvency_hdraw_necessary :
+    ∃ (ψ : ℝ) (q : ClearingQuantities (Fin 1))
+      (s : DatedStocks (Fin 1)),
+      0 ≤ s.reserve ∧ s.reserve ≤ s.cash ∧
+      q.reserveIn - q.reserveDraw
+        ≤ netOf (budgetLinesOf ψ q) ∧
+      -(s.cash - s.reserve) ≤ netOf (budgetLinesOf ψ q) ∧
+      0 ≤ s.escrow ∧
+      q.escrowOut ≤ s.escrow + q.escrowIn ∧
+      ¬ q.reserveDraw ≤ s.reserve + q.reserveIn ∧
+      (stepStocks ψ q s).reserve = -5 ∧
+      ¬ 0 ≤ (stepStocks ψ q s).reserve := by
+  refine ⟨1,
+    ⟨10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0,
+      fun _ => 0, [], DisputeFinality.init⟩,
+    ⟨10, 0, 0, 0, fun _ => 0, [], DisputeFinality.init⟩,
+    by norm_num, by norm_num, ?_, ?_, by norm_num, by norm_num,
+    by norm_num, by norm_num [stepStocks],
+    by norm_num [stepStocks]⟩
+  · norm_num [netOf, budgetLinesOf]
+  · norm_num [netOf, budgetLinesOf]
+
+#print axioms ESCBookBudgetDynamics.solvency_hdraw_necessary
 
 end ESCBookBudgetDynamics
 

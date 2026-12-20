@@ -1,7 +1,7 @@
 import KnifeBounded
 import KnifeWindow
 
-/-! Stage 629 (draft): Chung–Fuchs for every bounded move law: `liminf |S_n| = 0` almost surely.
+/-! Stage 629: Chung–Fuchs for every bounded move law: `liminf |S_n| = 0` almost surely.
 
 Stage 628 gives, for i.i.d. real moves bounded by `c` with mean zero and `P(X ≠ 0) > 0`, return to `[−c, c]`
 infinitely often. Stage 627 gave small windows for finitely many states. Here: small windows for ANY such law.
@@ -24,7 +24,7 @@ Probabilistic part (`V` = support of the law of `X 0`, every ball around a point
 (vii) `ae_all_windows`: almost surely, for every `δ > 0`, `|S_n| < δ` infinitely often.
 
 Not claimed: unbounded moves (general integrable Chung–Fuchs).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Filter Topology Finset

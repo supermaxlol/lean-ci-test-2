@@ -1,6 +1,6 @@
 import KnifeReturn
 
-/-! Stage 603 (draft): exact return of the knife-edge wealth ratio, settled in two cases.
+/-! Stage 603: exact return of the knife-edge wealth ratio, settled in two cases.
 
 Stage 594 shows that at the knife edge (mean-zero one-period log ratio `f`, independent identically distributed
 periods) the log ratio `S_n = ∑_{i<n} f(ω_i)` almost surely swings to both sides without bound and returns to within
@@ -18,7 +18,7 @@ one period's move of its start infinitely often. It left exact return OPEN. Here
 So exact point recurrence is true for skip-free lattice moves and false for incommensurate moves; it is not a
 property of the knife edge alone. Still OPEN: lattice moves that can fall by more than one step (one-dimensional
 Pólya recurrence, not in Mathlib) and return to arbitrarily small windows in the incommensurate case
-(Chung–Fuchs). Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+(Chung–Fuchs). Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open MeasureTheory ProbabilityTheory Finset

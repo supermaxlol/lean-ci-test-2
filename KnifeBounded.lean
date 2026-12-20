@@ -1,7 +1,7 @@
 import KnifeReturn
 import Mathlib.Probability.BorelCantelli
 
-/-! Stage 628 (draft): knife-edge oscillation and window recurrence for ANY bounded move law.
+/-! Stage 628: knife-edge oscillation and window recurrence for ANY bounded move law.
 
 Stages 592/594 need finitely many states. Here the one-period log ratios `X i` are real, i.i.d., bounded by
 `c`, with mean zero and `P(X 0 ≠ 0) > 0`; their law is otherwise arbitrary (continuous, countable, mixed).
@@ -18,7 +18,7 @@ Stages 592/594 need finitely many states. Here the one-period log ratios `X i` a
 
 This removes 594's finite-state assumption (stage 592's block argument is replaced by Borel–Cantelli).
 Return to arbitrarily small windows for a general bounded law is NOT claimed (finite states: stage 627).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal
 open MeasureTheory ProbabilityTheory Finset Filter Topology

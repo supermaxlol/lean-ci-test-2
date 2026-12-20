@@ -1,7 +1,7 @@
 import ShareForgetting
 import IntermittentContrib
 
-/-! Stage 616 (draft): households that contribute only some of the time still make shares forget their start.
+/-! Stage 616: households that contribute only some of the time still make shares forget their start.
 
 Stage 611 contracts the ratio oscillation in every period, but needs every household to contribute every period.
 Stage 610 handles intermittent contributors (at least `ε` in every window of `D` periods) but only gives a share
@@ -28,7 +28,7 @@ contributor has `Θ_h ≤ θ̄ = G/(G + ε)`: it moves towards `C`.
 As in 611, the returns may be random with any dependence or adversarial: forgetting holds path by path. With i.i.d.
 states, the stationary-law argument of 612–615 then applies to windows of `D` periods. Unbounded gaps between
 contributions remain OPEN.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators
 open Finset

@@ -58,13 +58,15 @@ horizon and an infinite path, the stock-flow balances, the
 spending share, and — under the named unit-labour restriction —
 identification with and uniqueness of the Stage 1184 aggregates.
 
-* `stationary_integrated_exists` (headline): a stationary regime
+* `stationary_path_from_supplied_regime_point` (headline): a stationary regime
   point gives a `StationaryIntegrated`, a constant finite
   equilibrium at every horizon, and a constant infinite path
   with per-date regime, consistency and clearing.
-* `stationary_balances`: allocation replaces depreciated goods
-  capital, residual compute investment replaces outflow, shares
-  are fixed by the share step, projection is constant.
+* `stationary_balances`. Allocation replaces depreciated goods
+  capital. Residual compute investment replaces outflow. Shares
+  are fixed by the share step. The spending share holds. The
+  allocation and compute caps hold. Labour aggregates. No
+  identity leg is counted.
 * `stationary_identification`: derived spending share
   `θ * expenditure = γ * Y`; under `sel.L = 1` and the bill and
   ratio equations, aggregates equal Stage 1184 `Kstar`/`Cstar`
@@ -72,11 +74,14 @@ identification with and uniqueness of the Stage 1184 aggregates.
 * `stationary_unique_aggregates`: aggregate uniqueness cited
   from Stage 1184; distribution pinned only conditionally via
   Stage 1184 `distribution_leg`, never as headline.
-* `stationary_not_free_integrated` (NEGATIVE): underfunded
-  replacement admits no internal funding identity (Stage 1184),
-  `α + γ ≥ 1` kills the wage (Stage 1184 boundary), and
-  interior stationary shares under full sale force equal
-  patience (Stage 1181 via 1184).
+* `stationary_not_free_integrated` (NEGATIVE). Underfunded
+  replacement admits no funding identity. The wage boundary is
+  Stage 1184 content. Interior shares under full sale force
+  equal patience.
+* `stationary_not_free_witness`. The NEGATIVE is instantiated
+  at numbers. Zero saving does not fund replacement. Unequal
+  patience shares are not stationary under full sale. The wage
+  boundary is evaluated at a separate instance.
 * `stationary_regressions`: full depreciation recovers Stage
   1184's `kappa`/`betaEff` forms; zero compute share recovers
   Stage 1131's stationary capital via Stage 1175.
@@ -149,7 +154,7 @@ the defined context, clearing at unit cost and derived steps.
 The regime point is supplied as a named hypothesis and
 exhibited in `stationary_witness`; existence at general
 parameters is not claimed. -/
-theorem stationary_integrated_exists
+theorem stationary_path_from_supplied_regime_point
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
@@ -190,16 +195,15 @@ theorem stationary_integrated_exists
       derived_clearing par V menu b s sel hs hbK hbKc hr,
       hstep⟩⟩
 
-#print axioms StationaryIntegratedPath.stationary_integrated_exists
+#print axioms StationaryIntegratedPath.stationary_path_from_supplied_regime_point
 
 omit [DecidableEq J] [Nonempty I] in
-/-- **Stock-flow balances.** At a stationary point the
-allocation exactly replaces depreciated goods capital, the
-residual compute investment exactly replaces total outflow,
-shares are fixed by the saving-then-issuance share step, and
-the projection, constitution, access regime and dated stocks
-are unchanged. These are extracted from the self-step, not
-assumed separately. -/
+/-- **Stock-flow balances.** Allocation replaces depreciated
+goods capital. Residual compute investment replaces outflow.
+Shares are fixed by the share step. Those legs come from the
+self-step. The spending share also holds. It comes from the
+regime. The allocation cap holds. The compute cap holds.
+Labour aggregates to the selection. No identity leg is used. -/
 theorem stationary_balances
     (par : ComputeEquilibriumParams I κ J)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
@@ -213,10 +217,15 @@ theorem stationary_balances
       = outflowRate par * st.sStar.Kc ∧
     st.sStar.x = ConstrainedShares.stepK st.sel.γi
       st.sel.lamUsed par.κ st.sStar.x ∧
-    projState st.sStar = projState st.sStar ∧
-    st.sStar.constitution = st.sStar.constitution ∧
-    st.sStar.access = st.sStar.access ∧
-    st.sStar.stocks = st.sStar.stocks := by
+    par.θ * expenditureAt par st.sStar st.sel
+        = par.γ * outputAt par st.sStar st.sel ∧
+    st.sel.alloc ≤ par.δ * b.Kmax ∧
+    FundingPortfolioAndGoodsClosure.invCOf par.ph
+        (FundingPortfolioAndGoodsClosure.fundsOf
+          (savingsAt par st.sStar st.sel) st.sel.retained)
+        st.sel.alloc
+      ≤ outflowRate par * b.Kcmax ∧
+    st.sel.L = ∑ i, par.μ i * st.sStar.ℓ i := by
   obtain ⟨hstep, -⟩ := st.step_self
   obtain ⟨-, hK, hKc, hx, -, -, -, -, -⟩ := hstep
   change st.sStar.K = (1 - par.δ) * st.sStar.K + st.sel.alloc
@@ -226,7 +235,12 @@ theorem stationary_balances
           (FundingPortfolioAndGoodsClosure.fundsOf
             (savingsAt par st.sStar st.sel) st.sel.retained)
           st.sel.alloc at hKc
-  refine ⟨by linarith, by linarith, hx, rfl, rfl, rfl, rfl⟩
+  have hspend : par.θ * expenditureAt par st.sStar st.sel
+      = par.γ * outputAt par st.sStar st.sel := by
+    rw [st.regime.hspend, mul_comm par.θ _,
+      div_mul_cancel₀ _ st.regime.hθ0.ne']
+  refine ⟨by linarith, by linarith, hx, hspend,
+    st.regime.hallocLe, st.regime.hinvCLe, st.regime.hLeq⟩
 
 #print axioms StationaryIntegratedPath.stationary_balances
 
@@ -412,7 +426,7 @@ theorem stationary_regressions
 #print axioms StationaryIntegratedPath.stationary_regressions
 
 /-- **Non-vacuity witness.** Every hypothesis of
-`stationary_integrated_exists` holds at the Stage 1256
+`stationary_path_from_supplied_regime_point` holds at the Stage 1256
 stationary instance — validity, domain membership with
 adequacy `Cstar = 1 ≤ Kc = 1` at derived labour `1/4`, the full
 Stage 1255 regime, positive floors, and the self-step — so the
@@ -438,7 +452,7 @@ theorem stationary_witness :
   obtain ⟨par, V, menu, b, -, s0, sel, -, -, hbK, hbKc, hs, hr,
     hstep, -, hL, hCqty, hY, hK, hKc⟩ := equilibrium_witness
   obtain ⟨st, hst, hsel, hfin, -⟩ :=
-    stationary_integrated_exists par V menu b hbK hbKc s0 sel
+    stationary_path_from_supplied_regime_point par V menu b hbK hbKc s0 sel
       hs hr hstep
   refine ⟨par, V, menu, b, st, hbK, hbKc,
     fun T => by
@@ -452,5 +466,75 @@ theorem stationary_witness :
     (stationary_balances par menu b st).1⟩
 
 #print axioms StationaryIntegratedPath.stationary_witness
+
+/-- **The NEGATIVE at numbers.** Parameters are explicit.
+Saving and retained cash are zero. Replacement still costs a
+positive amount. No funding identity holds. Shares are equal
+halves. Patience is one half and one quarter. Full sale does
+not fix those shares. The wage boundary uses separate numbers.
+There the compute share is three quarters. The wage is not
+positive at unit stocks. The funding instance has compute
+share one quarter. Its wage leg hypothesis is false there.
+That split is stated plainly. -/
+theorem stationary_not_free_witness :
+    ¬ FirmComputeInvestmentFunding.Funding 0 0
+        ((1 / 2 : ℝ)
+          * StationaryPartialDepreciationComputeGE.Kstar
+              8 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2))
+        (1 * (1 / 2 : ℝ)
+          * StationaryPartialDepreciationComputeGE.Kcstar
+              8 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) 0 1 (1 / 2)) ∧
+    ConstrainedShares.stepK (1 / 4) 1 ![1 / 2, 1 / 4]
+        ![1 / 2, 1 / 2] ≠ ![1 / 2, 1 / 2] ∧
+    ComputeAugmentedProduction.wageC 8 (1 / 4) (3 / 4) 1 1 1
+      ≤ 0 := by
+  have hKstar : 0
+      < StationaryPartialDepreciationComputeGE.Kstar
+          8 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) :=
+    (StationaryPartialDepreciationComputeGE.stationary_aggregates
+      8 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)).2.1
+  have hKcstar : StationaryPartialDepreciationComputeGE.Kcstar
+        8 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) 0 1 (1 / 2) = 0 := by
+    unfold StationaryPartialDepreciationComputeGE.Kcstar
+      StationaryProductiveComputePath.Kcs
+    norm_num
+  have hbill : (0 : ℝ) + 0
+      < (1 / 2 : ℝ)
+          * StationaryPartialDepreciationComputeGE.Kstar
+              8 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2)
+        + 1 * (1 / 2 : ℝ)
+          * StationaryPartialDepreciationComputeGE.Kcstar
+              8 (1 / 4) (1 / 4) 1 (1 / 2) (1 / 2) 0 1 (1 / 2) := by
+    rw [hKcstar]
+    linarith [hKstar]
+  have hsimplex : VotedOwnership.Simplex
+      (![1 / 2, 1 / 2] : Fin 2 → ℝ) := by
+    constructor
+    · intro i
+      fin_cases i <;> norm_num
+    · norm_num [Fin.sum_univ_two]
+  obtain ⟨hfund, -, hpatient⟩ :=
+    stationary_not_free_integrated (I := Fin 2) 8 (1 / 4) (1 / 4)
+      1 (1 / 2) (1 / 2) (1 / 2) 0 1 0 0 (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) le_rfl le_rfl hbill
+      (γi := 1 / 4) (lamI := 1) (βi := ![1 / 2, 1 / 4])
+      (x := ![1 / 2, 1 / 2]) (by norm_num) (by norm_num)
+      (by norm_num)
+      (fun i => by fin_cases i <;> norm_num) hsimplex
+  refine ⟨hfund, ?_, ?_⟩
+  · intro hfix
+    have hequal := hpatient rfl
+      (fun i => by fin_cases i <;> norm_num) hfix 0 1
+    norm_num at hequal
+  · exact (StationaryPartialDepreciationComputeGE.parameter_region_boundary
+      8 (1 / 4) (3 / 4) (1 / 2) (1 / 2) 1 1 0 (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) one_pos one_pos).1 (by norm_num)
+
+#print axioms StationaryIntegratedPath.stationary_not_free_witness
 
 end StationaryIntegratedPath

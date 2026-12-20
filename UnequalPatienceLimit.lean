@@ -106,7 +106,7 @@ constitution and vote cap, agenda and payoff channels behind
 (Stage 1231), the issuance rate path, and the
 `par.κ = par.βi` identification where `StepWith` is meant
 (Stage 1257). The grant theorem is constant-regime only.
-Draft, not yet compiled; CI is the first compiler. Manifest,
+Integrated; CI compiles the library. Manifest,
 lakefile and axiom-log entries follow CI confirmation.
 
 **Not claimed.** Convergence under date-varying issuance rate or

@@ -1,6 +1,6 @@
 import BirkhoffBounded
 
-/-! Stage 625 (draft): stationary returns without ergodicity.
+/-! Stage 625: stationary returns without ergodicity.
 
 Stage 624 needs the return process to be ergodic. Here `T` is only measure-preserving on a finite measure.
 
@@ -16,7 +16,7 @@ Stage 624 needs the return process to be ergodic. Here `T` is only measure-prese
 (v)   `shares_pos_prob`: if only the overall expected gap is negative, `k` is driven out with positive probability
       (on the event where the limiting gap is negative, which has positive measure).
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open MeasureTheory Filter Finset

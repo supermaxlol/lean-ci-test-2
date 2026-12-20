@@ -1,6 +1,6 @@
 import LetacGeneral
 
-/-! Stage 620 (draft): Letac's principle when backward compositions merge only almost surely, at no fixed rate.
+/-! Stage 620: Letac's principle when backward compositions merge only almost surely, at no fixed rate.
 
 Stage 618 asked that backward compositions bring any two starts within `C κⁿ` on every path. Here that is weakened
 to: there is a measurable set of paths `Ω₀`, closed under the shift, of full measure, on which
@@ -16,7 +16,7 @@ No rate is needed. The closed set `K`, invariance and continuity on `K` are as i
 
 The averaging operators `P`, `gn`, `hn` and the identities `gₙ = hₙ = Pⁿ` are reused from 618; they need no
 contraction. Stage 621 applies this to share chains whose contribution gaps are unbounded.
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory ProbabilityTheory Filter

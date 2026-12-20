@@ -1,7 +1,7 @@
 import GapStationary
 import RandomContrib
 
-/-! Stage 623 (draft): who is driven out, on every path, for any return and contribution process.
+/-! Stage 623: who is driven out, on every path, for any return and contribution process.
 
 Stages 605 and 607 need returns drawn i.i.d. Here returns `g t` and contributions `e t` are arbitrary sequences
 (`g t h > 0`, `e t h ≥ 0`): they may be dependent, non-stationary, chosen adversarially. Shares follow stage 531,
@@ -20,7 +20,7 @@ Stages 605 and 607 need returns drawn i.i.d. Here returns `g t` and contribution
       surely with `ℓ k < ℓ h` (e.g. i.i.d. by the strong law, stage 605; a stationary ergodic process by Birkhoff's
       theorem, which is not in Mathlib and is NOT proved here).
 
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open Filter Finset MeasureTheory

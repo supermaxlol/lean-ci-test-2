@@ -2,7 +2,7 @@ import PathwiseShares
 import Mathlib.Dynamics.BirkhoffSum.Basic
 import Mathlib.Dynamics.Ergodic.Ergodic
 
-/-! Stage 624 (draft): Birkhoff's pointwise ergodic theorem for bounded functions, and its use for share dynamics.
+/-! Stage 624: Birkhoff's pointwise ergodic theorem for bounded functions, and its use for share dynamics.
 
 Mathlib has Birkhoff sums and von Neumann's mean ergodic theorem, but not the pointwise theorem. We prove it for
 bounded measurable functions under an ergodic, measure-preserving map of a probability space.
@@ -18,7 +18,7 @@ bounded measurable functions under an ergodic, measure-preserving map of a proba
       contributions of the others (stage 623 with its law-of-large-numbers hypothesis discharged).
 
 Integrable unbounded functions are not covered (bounded suffices for returns bounded away from `0` and `∞`).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators Topology
 open MeasureTheory Filter Finset

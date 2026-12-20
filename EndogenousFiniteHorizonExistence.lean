@@ -54,7 +54,7 @@ existence; no compactness argument is needed or claimed),
 per-date consistency and clearing, identification, and the
 viability floor at every date.
 
-* `endogenous_equilibrium_exists` (principal): under the named
+* `equilibrium_from_supplied_good_set` (principal): under the named
   hypotheses, an `EndogenousEquilibrium` exists at every horizon
   `T` from the initial state, and an infinite path of domain
   states with per-date derived regime, consistency, clearing and
@@ -117,8 +117,8 @@ entry-stable slack capacity, return-equalisation persistence,
 median-versus-clearing conflict, recognition and metering truth,
 identity uniqueness, stochastic and general CRRA existence, the
 capital invariant law, LP shadow prices, uniqueness, and the
-basin of the domain remain open. Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
+basin of the domain remain open. Integrated; CI is
+the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 **Not claimed.** Existence from arbitrary feasible or domain
@@ -234,7 +234,7 @@ validity and floors, the menu inside the domain definition, and
 closure of the good set, whose whole-domain form is open
 (`boundaries_wave11`) and whose satisfiability is exhibited in
 `equilibrium_witness`. -/
-theorem endogenous_equilibrium_exists
+theorem equilibrium_from_supplied_good_set
     (par : ComputeEquilibriumParams I κ J) (V : ParamsValid par)
     (menu : GovernanceFeedbackAndAmendment.GovernanceMenu I)
     (b : InvariantDomainAndTruncation.DomainBounds)
@@ -298,7 +298,7 @@ theorem endogenous_equilibrium_exists
         (hpath t).1 hbK hbKc (hpath t).2.1,
       (hpath t).2.2⟩⟩
 
-#print axioms EndogenousFiniteHorizonExistence.endogenous_equilibrium_exists
+#print axioms EndogenousFiniteHorizonExistence.equilibrium_from_supplied_good_set
 
 omit [Nonempty I] in
 /-- **Identification at every date.** Along an endogenous
@@ -758,7 +758,7 @@ def stationarySelection : DerivedSelection (Fin 1) :=
 #print axioms EndogenousFiniteHorizonExistence.stationarySelection
 
 /-- **Non-vacuity witness.** Every hypothesis of
-`endogenous_equilibrium_exists` holds at an explicit stationary
+`equilibrium_from_supplied_good_set` holds at an explicit stationary
 instance extending the Stage 1255 witness: parameter validity,
 the singleton good set at the witness state closed under the
 derived step (the state steps to itself: allocation replaces
@@ -1087,7 +1087,7 @@ theorem equilibrium_witness :
     Set.mem_singleton witnessState,
     by norm_num [witnessBounds], by norm_num [witnessBounds], hs,
     hr, hstep,
-    (endogenous_equilibrium_exists stationaryParams hV witnessMenu
+    (equilibrium_from_supplied_good_set stationaryParams hV witnessMenu
       witnessBounds {witnessState} hGood witnessState
       (Set.mem_singleton witnessState)
       (by norm_num [witnessBounds])
@@ -1095,6 +1095,65 @@ theorem equilibrium_witness :
     rfl, hCqty, hY, rfl, rfl⟩
 
 #print axioms EndogenousFiniteHorizonExistence.equilibrium_witness
+
+/-- **NEGATIVE: the initial state must lie in the domain.**
+The good set is closed. The floors are positive. The initial
+state has goods capital below the domain floor. It is outside
+the domain and outside the good set. No finite-horizon
+equilibrium starts there. No infinite domain path starts
+there. -/
+theorem initial_outside_domain_no_equilibrium :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (_V : ParamsValid par)
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (Good : Set (ESCBookBudgetDynamics.EndogenousState (Fin 1)
+        Unit (Fin 1)))
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1)),
+      GoodStates par menu b Good ∧ 0 < b.Kmin ∧ 0 ≤ b.Kcmin ∧
+      s0.K = b.Kmin - 1 ∧
+      s0 ∉ InvariantDomainAndTruncation.InvariantStates par menu b ∧
+      s0 ∉ Good ∧
+      ¬ (∀ T : ℕ, ∃ eq : EndogenousEquilibrium (P := Unit) par
+          menu b T, eq.state 0 = s0) ∧
+      ¬ ∃ (state : ℕ →
+            ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+              (Fin 1))
+          (sel : ℕ → DerivedSelection (Fin 1)),
+          state 0 = s0 ∧ ∀ t : ℕ,
+            state t ∈ InvariantDomainAndTruncation.InvariantStates
+              par menu b ∧ DerivedRegime par b (state t) (sel t) := by
+  obtain ⟨par, V, menu, b, Good, s, sel, hGood, -, hbK, hbKc,
+    -, -, -, -, -, -, -⟩ := equilibrium_witness
+  refine ⟨par, V, menu, b, Good,
+    {s with toDynamicState :=
+      {s.toDynamicState with K := b.Kmin - 1}},
+    hGood, hbK, hbKc, rfl, ?_, ?_, ?_, ?_⟩
+  · intro h
+    have hK := h.1
+    simp only [] at hK
+    linarith
+  · intro h
+    have hdom := (hGood _ h).1
+    have hK := hdom.1
+    simp only [] at hK
+    linarith
+  · intro h
+    obtain ⟨eq, heq⟩ := h 0
+    have hdom := eq.inDomain 0 (le_refl 0)
+    rw [heq] at hdom
+    have hK := hdom.1
+    simp only [] at hK
+    linarith
+  · rintro ⟨state, sel, h0, hpath⟩
+    have hdom := (hpath 0).1
+    rw [h0] at hdom
+    have hK := hdom.1
+    simp only [] at hK
+    linarith
+
+#print axioms EndogenousFiniteHorizonExistence.initial_outside_domain_no_equilibrium
 
 end EndogenousFiniteHorizonExistence
 

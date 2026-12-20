@@ -1,6 +1,6 @@
 import StationaryUnique
 
-/-! Stage 618 (draft): stationary law, uniqueness and convergence in law for any i.i.d. random map whose backward
+/-! Stage 618: stationary law, uniqueness and convergence in law for any i.i.d. random map whose backward
 compositions contract (Letac's principle, general form).
 
 Stages 612–615 did this for the one-period share map when every household contributes. The argument uses only
@@ -17,7 +17,7 @@ four facts about the map, so here it is stated once for a general map `T : A →
 (iv)  `converge`: the forward chain `X (n+1) ω x = T (ω n) (X n ω x)` from any start in `K` converges in law to `π`.
 
 Stage 619 applies this to the D-period window map of the intermittent-contribution share chain (stage 616).
-Status: PROVED ON PAPER, Lean draft not yet compiled. -/
+Status: PARTIAL. Integrated and compiled in the library. -/
 noncomputable section
 open scoped BigOperators ENNReal NNReal Topology BoundedContinuousFunction
 open MeasureTheory ProbabilityTheory Filter
