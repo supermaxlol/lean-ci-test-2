@@ -1,4 +1,6 @@
-DebreuAssembly
-InnesDebt
-OwnershipStability
-WeightPkExplicit
+ContinuousUtility
+GeneralCRRA
+LucasTree
+MultiAssetHetero
+PathUniquenessSpread
+VariableWeightUnique
