@@ -224,7 +224,7 @@ Every hypothesis is checked and the headline is applied to these objects
 theorem witness_common_patience_converges :
     (0 < (1 : ℝ)) ∧ (0 < (1 / 2 : ℝ)) ∧ ((1 / 2 : ℝ) ≤ 1) ∧
     (0 < (1 / 3 : ℝ)) ∧ ((Fintype.card (Fin 2) : ℝ) * (1 / 2) = 1) ∧
-    (1 + 1 * (1 - 1 / 2)) / (1 + 1) < 1 ∧
+    ((1 + 1 * (1 - 1 / 2) : ℝ)) / (1 + 1) < 1 ∧
     (fun _ => (1 / 2 : ℝ)) ∈ Simp (Fin 2) ∧
     (fun x : Fin 2 → ℝ => stepA 1 (1 / 2) (1 / 2) (fun _ => 1)
       (fun _ => 1 / 3) x) (fun _ => 1 / 2) = (fun _ => 1 / 2) ∧
@@ -250,7 +250,7 @@ point besides the equal distribution, so uniqueness and convergence fail. -/
 theorem common_patience_converges_NEGATIVE :
     (0 < (1 : ℝ)) ∧ ¬ (0 < (0 : ℝ)) ∧ ((0 : ℝ) ≤ 1) ∧
     (0 < (1 / 3 : ℝ)) ∧ ((Fintype.card (Fin 2) : ℝ) * (1 / 2) = 1) ∧
-    ¬ ((1 + 1 * (1 - 0)) / (1 + 1) < 1 ∧
+    ¬ (((1 + 1 * (1 - 0) : ℝ)) / (1 + 1) < 1 ∧
       (fun _ => (1 / 2 : ℝ)) ∈ Simp (Fin 2) ∧
       (fun x : Fin 2 → ℝ => stepA 1 0 (1 / 2) (fun _ => 1)
         (fun _ => 1 / 3) x) (fun _ => 1 / 2) = (fun _ => 1 / 2) ∧
