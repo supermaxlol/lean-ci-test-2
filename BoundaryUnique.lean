@@ -1007,7 +1007,7 @@ theorem debreu_closed_cap_unique_NEGATIVE :
       have h := ((hm_lim.pow 2).sub_const (1 : ℝ)).div
         ((hm_lim.pow 2).add_const (1 : ℝ)) (by norm_num)
       norm_num at h
-      simpa [hpdef] using h
+      exact Filter.Tendsto.congr (fun n => by simp [hpdef]) h
     have hp1_lim : Tendsto (fun n => p n 1) atTop (𝓝 (4 / 5)) := by
       have h := ((tendsto_const_nhds (x := (2 : ℝ))).mul hm_lim).div
         ((hm_lim.pow 2).add_const (1 : ℝ)) (by norm_num)
