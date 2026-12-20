@@ -1,5 +1,7 @@
 import StochasticGrowth
 import EvidenceGate
+import UncertainRun
+import GrowingState
 
 /-! Stage 444: evidence gating, record and audit replay inside the growing stochastic run.
 
