@@ -561,20 +561,20 @@ Mathlib-only, saving rates are taken as given paths, and access and patience
 are exogenous. -/
 theorem stage356_negative_drop_hr :
     ((1 : ℝ) + 1 ≠ 0) ∧
-      (∀ t h, 0 < (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t h) ∧
-      (∀ h, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
-      (∑ h, (![1 / 2, 1 / 2] : Fin 2 → ℝ) h = 1) ∧
-      (∀ k, 0 ≤ (![1 / 2, 0] : Fin 2 → ℝ) k) ∧
-      (∀ k, k ≠ 1 → (![1 / 2, 0] : Fin 2 → ℝ) k < 1) ∧
-      ¬ (∀ k, k ≠ 1 → ∀ t, (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t k ≤
+      (∀ t : ℕ, ∀ h : Fin 2, 0 < (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t h) ∧
+      (∀ h : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) h) ∧
+      (∑ h : Fin 2, (![1 / 2, 1 / 2] : Fin 2 → ℝ) h = 1) ∧
+      (∀ k : Fin 2, 0 ≤ (![1 / 2, 0] : Fin 2 → ℝ) k) ∧
+      (∀ k : Fin 2, k ≠ 1 → (![1 / 2, 0] : Fin 2 → ℝ) k < 1) ∧
+      ¬ (∀ k : Fin 2, k ≠ 1 → ∀ t : ℕ, (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t k ≤
           (![1 / 2, 0] : Fin 2 → ℝ) k *
             (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) t 1) ∧
       ¬ Tendsto (fun n => path 1 0 (1 / 2) Finset.univ
-          (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) ![1 / 2, 1 / 2] n 1) atTop (𝓝 1) := by
+          (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (![1 / 2, 1 / 2] : Fin 2 → ℝ) n 1) atTop (𝓝 1) := by
   have hpath : ∀ n, path 1 0 (1 / 2) Finset.univ
-      (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) ![1 / 2, 1 / 2] n 1 = 1 / 2 := by
+      (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (![1 / 2, 1 / 2] : Fin 2 → ℝ) n 1 = 1 / 2 := by
     intro n
-    rw [pro_rata_closed 1 (1 / 2) (fun _ => ![1 / 2, 1 / 2]) ![1 / 2, 1 / 2]
+    rw [pro_rata_closed 1 (1 / 2) (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (![1 / 2, 1 / 2] : Fin 2 → ℝ)
       (by norm_num) (by intro t h; fin_cases h <;> norm_num)
       (by intro h; fin_cases h <;> norm_num) (by norm_num [Fin.sum_univ_two]) n]
     have hpow : (1 / 2 : ℝ) ^ n ≠ 0 := by positivity
@@ -594,7 +594,7 @@ theorem stage356_negative_drop_hr :
     norm_num at h1
   · intro h
     have heq : (fun n => path 1 0 (1 / 2) Finset.univ
-        (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) ![1 / 2, 1 / 2] n 1) =
+        (fun _ => (![1 / 2, 1 / 2] : Fin 2 → ℝ)) (![1 / 2, 1 / 2] : Fin 2 → ℝ) n 1) =
         fun _ => (1 / 2 : ℝ) := funext hpath
     rw [heq] at h
     have hlim := tendsto_nhds_unique h tendsto_const_nhds
