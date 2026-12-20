@@ -641,6 +641,166 @@ theorem debreu_variable_unique (P : Set (S → ℝ)) (ε κ cmin cmax : ℝ) (h�
     rw [hup]
     linarith
 
+/-- Non-vacuity witness for `debreu_variable_unique`. The open cap of unit
+prices with both coordinates above `1 / 2`, which is rich by `rich_open`;
+`ε = 1 / 2`, `κ = 1 / 8`, `cmin = cmax = 1`, constant weight `w = 1`,
+`k = 0`. Every hypothesis holds and the headline is applied. Composition
+with earlier stages is OPEN: this module imports only Mathlib and
+reproduces stages 330/334 internally; inside the module
+`debreu_variable_unique` uses `variable_afriat`, `continuum_afriat` and
+`key_upper`, and the witness uses `rich_open` for richness. -/
+theorem debreu_variable_unique_witness :
+    (0 : ℝ) < 1 / 2 ∧ (0 : ℝ) ≤ 1 / 8 ∧ 4 * (1 / 8 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) < 1 ∧
+    (∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∑ s, q s ^ 2 = 1) ∧
+    (∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∀ s, 1 / 2 ≤ q s) ∧
+    ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)).Nonempty ∧
+    (∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), 1 ≤ (fun _ => (1 : ℝ)) q ∧ (fun _ => (1 : ℝ)) q ≤ 1) ∧
+    (∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ((fun _ => (1 : ℝ)) p - (fun _ => (1 : ℝ)) q) ^ 2 ≤
+        (1 / 8 * (fun _ => (1 : ℝ)) q) ^ 2 * ∑ s, (p s - q s) ^ 2) ∧
+    (∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)), ∀ z : Fin 2 → ℝ, dot p z = 0 →
+      ∃ t0 > 0, ∀ t, 0 < t → t < t0 →
+        arc p z t ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+          Set (Fin 2 → ℝ))) ∧
+    ∃ u : (Fin 2 → ℝ) → ℝ, Continuous u ∧ ConcaveOn ℝ Set.univ u ∧
+      (∀ y z : Fin 2 → ℝ, (∀ s, y s ≤ z s) → (∃ s, y s < z s) → u y < u z) ∧
+      ∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+          Set (Fin 2 → ℝ)),
+        dot p (dx (fun _ => 1) 0 p) = 0 ∧
+        (∀ y, dot p y ≤ 0 → u y ≤ u (dx (fun _ => 1) 0 p)) ∧
+        ∀ y, dot p y ≤ 0 → y ≠ dx (fun _ => 1) 0 p → u y < u (dx (fun _ => 1) 0 p) := by
+  have hP : ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∑ s, q s ^ 2 = 1 := fun q hq => hq.1
+  have hpos : ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∀ s, 1 / 2 ≤ q s := fun q hq s => (hq.2 s).le
+  have hne : ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)).Nonempty :=
+    ⟨![3 / 5, 4 / 5], by norm_num [Fin.sum_univ_two],
+      fun s => by fin_cases s <;> norm_num⟩
+  have hw : ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), 1 ≤ (fun _ => (1 : ℝ)) q ∧ (fun _ => (1 : ℝ)) q ≤ 1 :=
+    fun q _ => ⟨le_rfl, le_rfl⟩
+  have hvar : ∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ((fun _ => (1 : ℝ)) p - (fun _ => (1 : ℝ)) q) ^ 2 ≤
+        (1 / 8 * (fun _ => (1 : ℝ)) q) ^ 2 * ∑ s, (p s - q s) ^ 2 := by
+    intro p _ q _
+    have h : (0 : ℝ) ≤ ∑ s, (p s - q s) ^ 2 :=
+      Finset.sum_nonneg fun s _ => sq_nonneg _
+    nlinarith
+  have hrich : ∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)), ∀ z : Fin 2 → ℝ, dot p z = 0 →
+      ∃ t0 > 0, ∀ t, 0 < t → t < t0 →
+        arc p z t ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+          Set (Fin 2 → ℝ)) :=
+    fun p hp z hz => rich_open (1 / 2) p hp.1 hp.2 z hz
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, hP, hpos, hne, hw, hvar,
+    hrich,
+    debreu_variable_unique _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (fun _ => 1) 0 hP hpos hne hw hvar hrich⟩
+
+/-- NEGATIVE for `debreu_variable_unique`, dropping the named weight bound
+hypothesis `hw`. Same open cap and constants, but `w = 0`, so every trade
+is `0` while `cmin = 1`: relative variation and richness still hold, yet
+uniqueness at `![3 / 5, 4 / 5]` against `![4, -3]` and at `![4 / 5, 3 / 5]`
+against `![-4, 3]` contradicts concavity at their midpoint `0`, so no
+utility meets the conclusion. -/
+theorem debreu_variable_unique_NEGATIVE :
+    (0 : ℝ) < 1 / 2 ∧ (0 : ℝ) ≤ 1 / 8 ∧ 4 * (1 / 8 : ℝ) ≤ 1 / 2 ∧ (0 : ℝ) < 1 ∧
+    (∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∑ s, q s ^ 2 = 1) ∧
+    (∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∀ s, 1 / 2 ≤ q s) ∧
+    ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)).Nonempty ∧
+    ¬ (∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), 1 ≤ (fun _ => (0 : ℝ)) q ∧ (fun _ => (0 : ℝ)) q ≤ 1) ∧
+    (∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ((fun _ => (0 : ℝ)) p - (fun _ => (0 : ℝ)) q) ^ 2 ≤
+        (1 / 8 * (fun _ => (0 : ℝ)) q) ^ 2 * ∑ s, (p s - q s) ^ 2) ∧
+    (∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)), ∀ z : Fin 2 → ℝ, dot p z = 0 →
+      ∃ t0 > 0, ∀ t, 0 < t → t < t0 →
+        arc p z t ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+          Set (Fin 2 → ℝ))) ∧
+    ¬ ∃ u : (Fin 2 → ℝ) → ℝ, Continuous u ∧ ConcaveOn ℝ Set.univ u ∧
+      (∀ y z : Fin 2 → ℝ, (∀ s, y s ≤ z s) → (∃ s, y s < z s) → u y < u z) ∧
+      ∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+          Set (Fin 2 → ℝ)),
+        dot p (dx (fun _ => 0) 0 p) = 0 ∧
+        (∀ y, dot p y ≤ 0 → u y ≤ u (dx (fun _ => 0) 0 p)) ∧
+        ∀ y, dot p y ≤ 0 → y ≠ dx (fun _ => 0) 0 p → u y < u (dx (fun _ => 0) 0 p) := by
+  have hP : ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∑ s, q s ^ 2 = 1 := fun q hq => hq.1
+  have hpos : ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)), ∀ s, 1 / 2 ≤ q s := fun q hq s => (hq.2 s).le
+  have hm0 : ![3 / 5, 4 / 5] ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)) :=
+    ⟨by norm_num [Fin.sum_univ_two], fun s => by fin_cases s <;> norm_num⟩
+  have hm1 : ![4 / 5, 3 / 5] ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+      Set (Fin 2 → ℝ)) :=
+    ⟨by norm_num [Fin.sum_univ_two], fun s => by fin_cases s <;> norm_num⟩
+  have hvar : ∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ∀ q ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)),
+      ((fun _ => (0 : ℝ)) p - (fun _ => (0 : ℝ)) q) ^ 2 ≤
+        (1 / 8 * (fun _ => (0 : ℝ)) q) ^ 2 * ∑ s, (p s - q s) ^ 2 := by
+    intro p _ q _
+    simp
+  have hrich : ∀ p ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+        Set (Fin 2 → ℝ)), ∀ z : Fin 2 → ℝ, dot p z = 0 →
+      ∃ t0 > 0, ∀ t, 0 < t → t < t0 →
+        arc p z t ∈ ({q : Fin 2 → ℝ | ∑ s, q s ^ 2 = 1 ∧ ∀ s, 1 / 2 < q s} :
+          Set (Fin 2 → ℝ)) :=
+    fun p hp z hz => rich_open (1 / 2) p hp.1 hp.2 z hz
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, hP, hpos, ⟨_, hm0⟩, ?_,
+    hvar, hrich, ?_⟩
+  · intro h
+    have h1 := (h _ hm0).1
+    norm_num at h1
+  · rintro ⟨u, -, hconc, -, h⟩
+    have hdx0 : dx (fun _ => (0 : ℝ)) 0 ![3 / 5, 4 / 5] = 0 := by
+      funext s
+      simp [dx]
+    have hdx1 : dx (fun _ => (0 : ℝ)) 0 ![4 / 5, 3 / 5] = 0 := by
+      funext s
+      simp [dx]
+    have h0 := (h _ hm0).2.2 ![4, -3] (by norm_num [dot, Fin.sum_univ_two]) (by
+      intro hcon
+      rw [hdx0] at hcon
+      have h2 := congrFun hcon 0
+      norm_num at h2)
+    have h1 := (h _ hm1).2.2 ![-4, 3] (by norm_num [dot, Fin.sum_univ_two]) (by
+      intro hcon
+      rw [hdx1] at hcon
+      have h2 := congrFun hcon 0
+      norm_num at h2)
+    rw [hdx0] at h0
+    rw [hdx1] at h1
+    have hmid := hconc.2 (Set.mem_univ ![4, -3]) (Set.mem_univ ![-4, 3])
+      (show (0 : ℝ) ≤ 1 / 2 by norm_num) (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+      (by norm_num)
+    have heq : (1 / 2 : ℝ) • ![4, -3] + (1 / 2 : ℝ) • ![-4, 3] = (0 : Fin 2 → ℝ) := by
+      funext s
+      fin_cases s <;> simp <;> norm_num
+    rw [heq] at hmid
+    simp only [smul_eq_mul] at hmid
+    linarith
+
 end VariableWeightUnique
 
 end
@@ -672,3 +832,5 @@ end
 #print axioms VariableWeightUnique.arc_unit
 #print axioms VariableWeightUnique.rich_open
 #print axioms VariableWeightUnique.debreu_variable_unique
+#print axioms VariableWeightUnique.debreu_variable_unique_witness
+#print axioms VariableWeightUnique.debreu_variable_unique_NEGATIVE
