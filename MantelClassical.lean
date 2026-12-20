@@ -432,6 +432,74 @@ theorem consumption_convex (x x' : S → ℝ) (hx : ∀ s, 0 ≤ x s) (hx' : ∀
   have := mul_nonneg (sub_nonneg.2 ht1) (hx' s)
   linarith
 
+
+/-- Non-vacuity witness for `util_quasiconcave` (with the `util_monotone`
+leg). Two goods, agent `0`, net trades `![0, 2]` and `![2, 0]`, mixture
+weight `1/2`, mixture `![1, 1]`. Every hypothesis holds and both headlines
+are applied. -/
+theorem util_quasiconcave_witness :
+    (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
+    (∀ s, (![1, 1] : Fin 2 → ℝ) s
+      = 1 / 2 * (![0, 2] : Fin 2 → ℝ) s
+        + (1 - 1 / 2) * (![2, 0] : Fin 2 → ℝ) s) ∧
+    (∀ s, (![0, 0] : Fin 2 → ℝ) s ≤ (![1, 1] : Fin 2 → ℝ) s) ∧
+    min (util 0 ![0, 2]) (util 0 ![2, 0]) ≤ util 0 ![1, 1] ∧
+    util 0 ![0, 0] ≤ util 0 ![1, 1] := by
+  have hv : ∀ s, (![1, 1] : Fin 2 → ℝ) s
+      = 1 / 2 * (![0, 2] : Fin 2 → ℝ) s
+        + (1 - 1 / 2) * (![2, 0] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  have hmono : ∀ s, (![0, 0] : Fin 2 → ℝ) s ≤ (![1, 1] : Fin 2 → ℝ) s := by
+    intro s
+    fin_cases s <;> norm_num
+  exact ⟨by norm_num, by norm_num, hv, hmono,
+    util_quasiconcave 0 ![0, 2] ![2, 0] ![1, 1] (1 / 2) (by norm_num)
+      (by norm_num) hv,
+    util_monotone 0 ![0, 0] ![1, 1] hmono⟩
+
+/-- NEGATIVE for `util_quasiconcave`, dropping the named mixture hypothesis
+`hv`. Same two-good model and weight `1/2`, both trades `![1, 1]`, but the
+claimed mixture is the zero trade, which is not the mixture. The zero trade
+has strictly negative utility while `![1, 1]`, affordable at no strictly
+positive price, has utility `0`, so the quasi-concavity conclusion fails. -/
+theorem util_quasiconcave_NEGATIVE :
+    (0 : ℝ) ≤ 1 / 2 ∧ (1 / 2 : ℝ) ≤ 1 ∧
+    ¬ (∀ s, (0 : Fin 2 → ℝ) s
+      = 1 / 2 * (![1, 1] : Fin 2 → ℝ) s
+        + (1 - 1 / 2) * (![1, 1] : Fin 2 → ℝ) s) ∧
+    ¬ min (util 0 ![1, 1]) (util 0 ![1, 1]) ≤ util 0 0 := by
+  have hutil1 : util 0 (![1, 1] : Fin 2 → ℝ) = 0 := by
+    unfold util
+    have he : afford (![1, 1] : Fin 2 → ℝ) = ∅ := by
+      ext q
+      constructor
+      · rintro ⟨hq, hsum⟩
+        simp [Fin.sum_univ_two] at hsum
+        have h0 := hq 0
+        have h1 := hq 1
+        simp at hsum
+        linarith
+      · intro h
+        simp at h
+    rw [he, Set.image_empty, Real.sSup_empty, neg_zero]
+  have hutil0 : util 0 (0 : Fin 2 → ℝ) < 0 := by
+    have hq : (fun _ => (1 : ℝ)) ∈ afford (0 : Fin 2 → ℝ) :=
+      ⟨fun _ => one_pos, by simp⟩
+    have h1 := le_csSup (bdd 0 0) (Set.mem_image_of_mem (level 0) hq)
+    have h2 : 0 < level 0 (fun _ => (1 : ℝ)) := by
+      unfold level
+      exact div_pos (by norm_num) (nsq_pos _ 0 (fun _ => one_pos))
+    unfold util
+    linarith
+  refine ⟨by norm_num, by norm_num, ?_, ?_⟩
+  · intro h
+    have := h 0
+    norm_num at this
+  · intro h
+    rw [min_self, hutil1] at h
+    linarith
+
 end Mantel
 
 end
@@ -445,3 +513,5 @@ end
 #print axioms Mantel.cutil_monotone
 #print axioms Mantel.cutil_quasiconcave
 #print axioms Mantel.consumption_convex
+#print axioms Mantel.util_quasiconcave_witness
+#print axioms Mantel.util_quasiconcave_NEGATIVE
