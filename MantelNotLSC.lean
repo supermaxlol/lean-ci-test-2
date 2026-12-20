@@ -943,7 +943,7 @@ theorem stage324_negative_drop_hne :
           ext w
           simp [Aset]
         rw [hA, convexHull_empty] at hz
-        exact absurd hz (Set.not_mem_empty z)
+        exact absurd hz (Set.notMem_empty z)
       · exact h2
     have hle : sInf (lev (alpha (fun _ : Fin 1 → ℝ => (0 : Fin 1 → ℝ)) 0 0) 0
         (∅ : Set (Fin 1 → ℝ)) y) ≤ 2 :=
@@ -956,8 +956,8 @@ theorem stage324_negative_drop_hne :
   have hfun : uu (alpha (fun _ : Fin 1 → ℝ => (0 : Fin 1 → ℝ)) 0 0) 0
       (∅ : Set (Fin 1 → ℝ)) = fun _ => (-2 : ℝ) := funext hconst
   refine ⟨Set.finite_empty, continuousOn_const,
-    fun q hq => (Set.not_mem_empty q hq).elim,
-    fun q hq => (Set.not_mem_empty q hq).elim,
+    fun q hq => (Set.notMem_empty q hq).elim,
+    fun q hq => (Set.notMem_empty q hq).elim,
     fun h => h.ne_empty rfl, ?_⟩
   rw [hfun]
   exact continuous_const.lowerSemicontinuous
