@@ -392,6 +392,7 @@ theorem continuum_afriat_NEGATIVE :
           g (fun _ => 0) (fun _ => -1) (fun _ _ => 0) (q : Fin 2 → ℝ) y) :=
         ⟨g (fun _ => 0) (fun _ => -1) (fun _ _ => 0) ![3 / 5, 4 / 5] y, by
           rintro _ ⟨q, rfl⟩
+          dsimp only
           rw [Set.mem_singleton_iff.mp q.2]⟩
       have hle : U ({![3 / 5, 4 / 5]} : Set (Fin 2 → ℝ)) (fun _ => 0) (fun _ => -1)
           (fun _ _ => 0) y ≤

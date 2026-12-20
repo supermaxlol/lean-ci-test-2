@@ -486,7 +486,7 @@ utilities `log c` and `-c⁻¹`, and endowment portfolios `(1, 1 / 2)` and
 `(1 / 2, 1)`, each paying a positive amount in every state. Every
 hypothesis is checked and the headline is applied to these objects. -/
 theorem witness_exists_equilibrium_complete :
-    (∀ s : Fin 2, 0 < ![1 / 2, 1 / 2] s) ∧
+    (∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
     (∀ c : Fin 2 → ℝ, ∃ θ : Fin 2 → ℝ, ∀ s,
       pay (fun j s => if s = j then (1 : ℝ) else 0) θ s = c s) ∧
     (∀ θ : Fin 2 → ℝ,
@@ -505,18 +505,18 @@ theorem witness_exists_equilibrium_complete :
       (∀ i s, 0 < pay (fun j s => if s = j then (1 : ℝ) else 0) (θ i) s) ∧
       (∀ i θ', cost q θ' ≤ cost q (![![1, 1 / 2], ![1 / 2, 1]] i) →
         (∀ s, 0 < pay (fun j s => if s = j then (1 : ℝ) else 0) θ' s) →
-        ∑ s, ![1 / 2, 1 / 2] s *
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s *
             (fun i c => if i = 0 then Real.log c else -c⁻¹) i
               (pay (fun j s => if s = j then (1 : ℝ) else 0) θ' s) ≤
-          ∑ s, ![1 / 2, 1 / 2] s *
+          ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s *
             (fun i c => if i = 0 then Real.log c else -c⁻¹) i
               (pay (fun j s => if s = j then (1 : ℝ) else 0) (θ i) s)) ∧
       ∀ j, ∑ i, θ i j = ∑ i, ![![1, 1 / 2], ![1 / 2, 1]] i j := by
-  have hπ : ∀ s : Fin 2, 0 < ![1 / 2, 1 / 2] s :=
+  have hπ : ∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s :=
     fun s => by fin_cases s <;> norm_num
   have hspan : ∀ c : Fin 2 → ℝ, ∃ θ : Fin 2 → ℝ, ∀ s,
       pay (fun j s => if s = j then (1 : ℝ) else 0) θ s = c s :=
-    fun c => ⟨c, fun s => by fin_cases s <;> simp [pay, Fin.sum_univ_two]⟩
+    fun c => ⟨c, fun s => by fin_cases s <;> simp [pay]⟩
   have hnr : ∀ θ : Fin 2 → ℝ,
       (∀ s, pay (fun j s => if s = j then (1 : ℝ) else 0) θ s = 0) →
       θ = 0 := by
@@ -538,9 +538,9 @@ theorem witness_exists_equilibrium_complete :
     intro i c hc
     fin_cases i
     · simpa [Real.rpow_neg_one] using Real.hasDerivAt_log (ne_of_gt hc)
-    · simpa [Real.rpow_neg hc.le, Real.rpow_two] using (hasDerivAt_inv (ne_of_gt hc)).neg
+    · simpa [Real.rpow_neg hc.le, Real.rpow_two, neg_inv] using (hasDerivAt_inv (ne_of_gt hc)).neg
   exact ⟨hπ, hspan, hnr, hθ0, hγ, hu,
-    exists_equilibrium_complete ![1 / 2, 1 / 2] hπ
+    exists_equilibrium_complete (![1 / 2, 1 / 2] : Fin 2 → ℝ) hπ
       (fun j s => if s = j then (1 : ℝ) else 0) hspan hnr
       ![![1, 1 / 2], ![1 / 2, 1]] hθ0 (![1, 2] : Fin 2 → ℝ) hγ
       (fun i c => if i = 0 then Real.log c else -c⁻¹) hu⟩
@@ -552,7 +552,7 @@ exists: positive consumption in every state at strictly positive state
 prices costs a positive amount, while the endowment portfolio costs
 nothing, so the budget equality cannot hold. -/
 theorem exists_equilibrium_complete_NEGATIVE :
-    (∀ s : Fin 2, 0 < ![1 / 2, 1 / 2] s) ∧
+    (∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s) ∧
     (∀ c : Fin 2 → ℝ, ∃ θ : Fin 2 → ℝ, ∀ s,
       pay (fun j s => if s = j then (1 : ℝ) else 0) θ s = c s) ∧
     (∀ θ : Fin 2 → ℝ,
@@ -571,14 +571,14 @@ theorem exists_equilibrium_complete_NEGATIVE :
       (∀ i s, 0 < pay (fun j s => if s = j then (1 : ℝ) else 0) (θ i) s) ∧
       (∀ i θ', cost q θ' ≤ cost q ((fun _ _ => (0 : ℝ)) i) →
         (∀ s, 0 < pay (fun j s => if s = j then (1 : ℝ) else 0) θ' s) →
-        ∑ s, ![1 / 2, 1 / 2] s *
+        ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s *
             (fun i c => if i = 0 then Real.log c else -c⁻¹) i
               (pay (fun j s => if s = j then (1 : ℝ) else 0) θ' s) ≤
-          ∑ s, ![1 / 2, 1 / 2] s *
+          ∑ s, (![1 / 2, 1 / 2] : Fin 2 → ℝ) s *
             (fun i c => if i = 0 then Real.log c else -c⁻¹) i
               (pay (fun j s => if s = j then (1 : ℝ) else 0) (θ i) s)) ∧
-      ∀ j, ∑ i, θ i j = ∑ i, (fun _ _ => (0 : ℝ)) i j := by
-  have hπ : ∀ s : Fin 2, 0 < ![1 / 2, 1 / 2] s :=
+      ∀ j, ∑ i, θ i j = ∑ i : Fin 2, (fun _ _ => (0 : ℝ)) i j := by
+  have hπ : ∀ s : Fin 2, 0 < (![1 / 2, 1 / 2] : Fin 2 → ℝ) s :=
     fun s => by fin_cases s <;> norm_num
   have hspan : ∀ c : Fin 2 → ℝ, ∃ θ : Fin 2 → ℝ, ∀ s,
       pay (fun j s => if s = j then (1 : ℝ) else 0) θ s = c s :=
@@ -599,7 +599,7 @@ theorem exists_equilibrium_complete_NEGATIVE :
     intro i c hc
     fin_cases i
     · simpa [Real.rpow_neg_one] using Real.hasDerivAt_log (ne_of_gt hc)
-    · simpa [Real.rpow_neg hc.le, Real.rpow_two] using (hasDerivAt_inv (ne_of_gt hc)).neg
+    · simpa [Real.rpow_neg hc.le, Real.rpow_two, neg_inv] using (hasDerivAt_inv (ne_of_gt hc)).neg
   refine ⟨hπ, hspan, hnr, fun h => ?_, hγ, hu, ?_⟩
   · have h00 := h 0 0
     norm_num [pay, Fin.sum_univ_two] at h00
