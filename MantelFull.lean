@@ -339,7 +339,6 @@ theorem mantel_full_NEGATIVE :
   · intro h
     have hsum := h (![3 / 5, 4 / 5]) (by simp)
     simp [Fin.sum_univ_two] at hsum
-    norm_num at hsum
   · rintro ⟨x, hx⟩
     obtain ⟨hagg, hbud, -⟩ := hx (![3 / 5, 4 / 5]) (by simp)
     have hdot : ∑ s, (![3 / 5, 4 / 5] : Fin 2 → ℝ) s
@@ -353,7 +352,6 @@ theorem mantel_full_NEGATIVE :
       rw [Finset.sum_congr rfl (fun s _ => e s), Finset.sum_comm]
       exact Finset.sum_eq_zero (fun k _ => hbud k)
     simp [Fin.sum_univ_two] at hdot
-    norm_num at hdot
 
 end MantelFull
 
