@@ -486,11 +486,12 @@ theorem hold_beats_every_plan_NEGATIVE :
         congr 1
         norm_num
       have h2 : Real.log 2 < 1 := by
-        rw [Real.log_lt_iff (by norm_num)]
+        rw [Real.log_lt_iff_lt_exp (by norm_num)]
         have := Real.exp_one_gt_d9
         linarith
       linarith
-    simpa using hlog
+    have h42 : ((4 : ℝ) - 2) = 2 := by norm_num
+    simpa [h42] using hlog
   refine ⟨hπ, by norm_num, hmu, hE, hd0, ?_, hsg, ?_⟩
   · intro h
     have := h (0 : Fin 1) ([] : List (Fin 1))
