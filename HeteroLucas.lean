@@ -568,7 +568,7 @@ theorem hetero_equilibrium_witness :
     by_cases hs' : s' = 0 <;> simp [hs']
   have hπ1 : ∀ s, ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' = 1 := by
     intro s
-    simp [Fin.sum_univ_two]
+    simp
   have hβ : (0 : ℝ) ≤ 1 / 2 := by norm_num
   have hβ1 : (1 : ℝ) / 2 < 1 := by norm_num
   have hp0 : (0 : ℝ) < 1 / 2 := by norm_num
@@ -583,7 +583,8 @@ theorem hetero_equilibrium_witness :
           ((fun _ _ : Fin 2 => (1 : ℝ)) j s' +
             (fun _ _ : Fin 2 => (1 : ℝ)) j s')) := by
     intro j s
-    simp [Fin.sum_univ_two]
+    simp
+    norm_num
   have hd0 : ∀ s, (fun _ _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) s =
       (fun _ : Fin 2 => (1 : ℝ)) s := fun s => rfl
   exact ⟨fun _ => 1 / 2, fun _ s' => if s' = 0 then 1 else 0, 1 / 2, 1 / 2,
@@ -629,7 +630,7 @@ theorem hetero_equilibrium_NEGATIVE_without_hθ1 :
     by_cases hs' : s' = 0 <;> simp [hs']
   have hπ1 : ∀ s, ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' = 1 := by
     intro s
-    simp [Fin.sum_univ_two]
+    simp
   have hβ : (0 : ℝ) ≤ 1 / 2 := by norm_num
   have hβ1 : (1 : ℝ) / 2 < 1 := by norm_num
   have hp0 : (0 : ℝ) < 1 / 2 := by norm_num
@@ -644,7 +645,8 @@ theorem hetero_equilibrium_NEGATIVE_without_hθ1 :
           ((fun _ _ : Fin 2 => (1 : ℝ)) j s' +
             (fun _ _ : Fin 2 => (1 : ℝ)) j s')) := by
     intro j s
-    simp [Fin.sum_univ_two]
+    simp
+    norm_num
   have hd0 : ∀ s, (fun _ _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) s =
       (fun _ : Fin 2 => (1 : ℝ)) s := fun s => rfl
   have hnot_hθ1 : ¬ ∑ i, (fun _ : Fin 2 => (1 : ℝ)) i = 1 := by

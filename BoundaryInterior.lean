@@ -205,14 +205,14 @@ theorem optimum_interior_witness :
         ∑ r, p r * x' r ≤ ∑ r, p r * x r →
         ∑ r, π r * u (x' r) ≤ ∑ r, π r * u (x r)) ∧
       ∀ s, 0 < x s := by
-  have hπ : ∀ s, 0 < ![1, 2] s := by
+  have hπ : ∀ s, 0 < (![1, 2] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have hp : ∀ s, 0 < ![1, 1] s := by
+  have hp : ∀ s, 0 < (![1, 1] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have ht : 0 < ![1, 4] (1 : Fin 2) := by norm_num
-  have hx : ∀ s, 0 ≤ ![1, 4] s := by
+  have ht : 0 < (![1, 4] : Fin 2 → ℝ) (1 : Fin 2) := by norm_num
+  have hx : ∀ s, 0 ≤ (![1, 4] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
   have hsqrt1 : ∀ a : ℝ, 0 ≤ a → Real.sqrt a ≤ (a + 1) / 2 := by
@@ -225,16 +225,16 @@ theorem optimum_interior_witness :
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   have hopt : ∀ x' : Fin 2 → ℝ, (∀ r, 0 ≤ x' r) →
-      ∑ r, ![1, 1] r * x' r ≤ ∑ r, ![1, 1] r * ![1, 4] r →
-      ∑ r, ![1, 2] r * Real.sqrt (x' r) ≤ ∑ r, ![1, 2] r * Real.sqrt (![1, 4] r) := by
+      ∑ r, (![1, 1] : Fin 2 → ℝ) r * x' r ≤ ∑ r, (![1, 1] : Fin 2 → ℝ) r * (![1, 4] : Fin 2 → ℝ) r →
+      ∑ r, (![1, 2] : Fin 2 → ℝ) r * Real.sqrt (x' r) ≤ ∑ r, (![1, 2] : Fin 2 → ℝ) r * Real.sqrt ((![1, 4] : Fin 2 → ℝ) r) := by
     intro x' hx' hcost
     have h0 := hsqrt1 (x' 0) (hx' 0)
     have h1 := hsqrt4 (x' 1) (hx' 1)
     simp [Fin.sum_univ_two, hsqrtval] at hcost ⊢
     linarith
-  exact ⟨![1, 2], ![1, 1], ![1, 4], Real.sqrt, 1, hπ, hp, ht, hx,
+  exact ⟨(![1, 2] : Fin 2 → ℝ), (![1, 1] : Fin 2 → ℝ), (![1, 4] : Fin 2 → ℝ), Real.sqrt, 1, hπ, hp, ht, hx,
     sqrt_lip, sqrt_inada, hopt,
-    optimum_interior ![1, 2] ![1, 1] ![1, 4] Real.sqrt 1 hπ hp ht hx
+    optimum_interior (![1, 2] : Fin 2 → ℝ) (![1, 1] : Fin 2 → ℝ) (![1, 4] : Fin 2 → ℝ) Real.sqrt 1 hπ hp ht hx
       sqrt_lip sqrt_inada hopt⟩
 
 /-- **NEGATIVE: the Inada hypothesis `hinada` cannot be dropped.** Same
@@ -253,14 +253,14 @@ theorem optimum_interior_NEGATIVE_without_hinada :
       (¬ ∀ K : ℝ, ∃ δ0 : ℝ, 0 < δ0 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ0 →
         K * δ ≤ u δ - u 0) ∧
       ¬ ∀ s, 0 < x s := by
-  have hπ : ∀ s, 0 < ![1, 2] s := by
+  have hπ : ∀ s, 0 < (![1, 2] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have hp : ∀ s, 0 < ![1, 1] s := by
+  have hp : ∀ s, 0 < (![1, 1] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have ht : 0 < ![0, 5] (1 : Fin 2) := by norm_num
-  have hx : ∀ s, 0 ≤ ![0, 5] s := by
+  have ht : 0 < (![0, 5] : Fin 2 → ℝ) (1 : Fin 2) := by norm_num
+  have hx : ∀ s, 0 ≤ (![0, 5] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
   have hlip : ∀ a : ℝ, 0 < a → ∃ M : ℝ, ∀ c d : ℝ, a ≤ d → d ≤ c →
@@ -268,9 +268,9 @@ theorem optimum_interior_NEGATIVE_without_hinada :
     intro a _
     exact ⟨1, fun c d _ _ => by simp⟩
   have hopt : ∀ x' : Fin 2 → ℝ, (∀ r, 0 ≤ x' r) →
-      ∑ r, ![1, 1] r * x' r ≤ ∑ r, ![1, 1] r * ![0, 5] r →
-      ∑ r, ![1, 2] r * (fun c : ℝ => c) (x' r) ≤
-        ∑ r, ![1, 2] r * (fun c : ℝ => c) (![0, 5] r) := by
+      ∑ r, (![1, 1] : Fin 2 → ℝ) r * x' r ≤ ∑ r, (![1, 1] : Fin 2 → ℝ) r * (![0, 5] : Fin 2 → ℝ) r →
+      ∑ r, (![1, 2] : Fin 2 → ℝ) r * (fun c : ℝ => c) (x' r) ≤
+        ∑ r, (![1, 2] : Fin 2 → ℝ) r * (fun c : ℝ => c) ((![0, 5] : Fin 2 → ℝ) r) := by
     intro x' hx' hcost
     have hx0 := hx' 0
     simp [Fin.sum_univ_two] at hcost ⊢
@@ -283,11 +283,11 @@ theorem optimum_interior_NEGATIVE_without_hinada :
     have h2 := hδ δ0 hδ0 le_rfl
     simp at h2
     linarith
-  have hnot_interior : ¬ ∀ s, 0 < ![0, 5] s := by
+  have hnot_interior : ¬ ∀ s, 0 < (![0, 5] : Fin 2 → ℝ) s := by
     intro h
     have h0 := h 0
     norm_num at h0
-  exact ⟨![1, 2], ![1, 1], ![0, 5], fun c : ℝ => c, 1, hπ, hp, ht, hx,
+  exact ⟨(![1, 2] : Fin 2 → ℝ), (![1, 1] : Fin 2 → ℝ), (![0, 5] : Fin 2 → ℝ), fun c : ℝ => c, 1, hπ, hp, ht, hx,
     hlip, hopt, hnot_inada, hnot_interior⟩
 
 end BoundaryInterior
