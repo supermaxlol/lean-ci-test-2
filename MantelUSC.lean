@@ -753,7 +753,7 @@ theorem stage316_negative_drop_hull_isCompact :
       ¬ IsCompact (convexHull ℝ (Set.univ : Set ℝ)) := by
   have hnc : ¬ IsCompact (Set.univ : Set ℝ) := by
     intro h
-    obtain ⟨-, hb⟩ := Real.isCompact_iff_isClosed_bounded.mp h
+    obtain ⟨-, hb⟩ := isCompact_iff_isClosed_bounded.mp h
     obtain ⟨C, hC⟩ := hb.subset_closedBall (0 : ℝ)
     have hmem := hC (Set.mem_univ (|C| + 1))
     simp only [Metric.mem_closedBall, Real.dist_eq, sub_zero] at hmem
