@@ -755,8 +755,7 @@ theorem stage316_negative_drop_hull_isCompact :
     intro h
     obtain ⟨C, -, hC⟩ :=
       h.exists_isMaxOn Set.univ_nonempty continuousOn_id
-    have hle := hC (Set.mem_univ (C + 1))
-    simp only [id] at hle
+    have hle : C + 1 ≤ C := hC (Set.mem_univ (C + 1))
     linarith
   refine ⟨hnc, ?_⟩
   intro h
