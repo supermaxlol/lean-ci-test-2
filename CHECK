@@ -1,6 +1,10 @@
-ConsumptionFloor
-ExactClearing
-LongRunOwnership
-MoneyTransition
-PathUniquenessNoIssuance
-ThresholdRest
+BoundaryUnique
+CorrelatedPool
+DisputeAudit
+GatedGrowth
+IntegratedCycle
+MantelNotLSC
+OwnershipStability
+PiecewiseWeights
+StrictPotentials
+WeightPkUnique
