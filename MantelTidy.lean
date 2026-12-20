@@ -643,6 +643,7 @@ theorem mantel_compact_NEGATIVE :
     obtain ⟨hagg, -, -⟩ := h _ (Set.mem_singleton_iff.2 rfl)
     have h0 := hagg 0
     norm_num [xd, alpha, dir, Fin.sum_univ_two] at h0
+    linarith
 
 end MantelTidy
 

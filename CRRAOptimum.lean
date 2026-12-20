@@ -198,10 +198,10 @@ theorem crra_optimum_witness :
       ∀ d : Fin 2 → ℝ, (∀ s, 0 ≤ d s) → ∑ s, q s * d s ≤ W →
         ext (fun x => 1 / p * x ^ p) π d ≤
           ext (fun x => 1 / p * x ^ p) π (copt p W π q) := by
-  have hπ : ∀ s, 0 < ![1, 4] s := by
+  have hπ : ∀ s : Fin 2, (0 : ℝ) < (![1, 4] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have hq : ∀ s, 0 < ![1, 1] s := by
+  have hq : ∀ s : Fin 2, (0 : ℝ) < (![1, 1] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
   exact ⟨-1, 3, ![1, 4], ![1, 1], by norm_num, by norm_num, hπ, hq,
@@ -219,16 +219,16 @@ theorem power_optimum_witness :
       (∀ s, 0 ≤ d s) ∧ ∑ s, q s * d s ≤ W ∧
       ∑ s, π s * (1 / p * d s ^ p) ≤
         ∑ s, π s * (1 / p * copt p W π q s ^ p) := by
-  have hπ : ∀ s, 0 < ![1, 4] s := by
+  have hπ : ∀ s : Fin 2, (0 : ℝ) < (![1, 4] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have hq : ∀ s, 0 < ![1, 1] s := by
+  have hq : ∀ s : Fin 2, (0 : ℝ) < (![1, 1] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have hd : ∀ s, 0 ≤ ![1, 2] s := by
+  have hd : ∀ s : Fin 2, (0 : ℝ) ≤ (![1, 2] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have hdb : ∑ s, ![1, 1] s * ![1, 2] s ≤ 3 := by
+  have hdb : ∑ s, (![1, 1] : Fin 2 → ℝ) s * (![1, 2] : Fin 2 → ℝ) s ≤ (3 : ℝ) := by
     norm_num [Fin.sum_univ_two]
   exact ⟨1 / 2, 3, ![1, 4], ![1, 1], ![1, 2], by norm_num, by norm_num,
     hπ, hq, by norm_num, hd, hdb,
@@ -248,10 +248,10 @@ theorem crra_optimum_NEGATIVE_without_hπ :
         ∀ d : Fin 2 → ℝ, (∀ s, 0 ≤ d s) → ∑ s, q s * d s ≤ W →
           ext (fun x => 1 / p * x ^ p) π d ≤
             ext (fun x => 1 / p * x ^ p) π (copt p W π q)) := by
-  have hq : ∀ s, 0 < ![1, 1] s := by
+  have hq : ∀ s : Fin 2, (0 : ℝ) < (![1, 1] : Fin 2 → ℝ) s := by
     rw [Fin.forall_fin_two]
     norm_num
-  have hnot_hπ : ¬ ∀ s, 0 < ![0, 4] s := by
+  have hnot_hπ : ¬ ∀ s : Fin 2, (0 : ℝ) < (![0, 4] : Fin 2 → ℝ) s := by
     intro h
     have h0 := h 0
     norm_num at h0
