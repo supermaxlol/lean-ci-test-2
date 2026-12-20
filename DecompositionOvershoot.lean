@@ -76,7 +76,7 @@ module imports only Mathlib and restates the stage-337 definitions
 verbatim; inside the module `overshoot` uses `mx_00` and `mx_10`. -/
 theorem overshoot_witness :
     (∀ i k s, -mx p2 Z0 i k s ≤ (fun _ _ => (1 : ℝ)) i s) ∧
-    12 / 125 ≤ ∑ i, (fun _ _ => (1 : ℝ)) i 0 ∧ ∀ k, -Z0 k 0 = 0 := by
+    12 / 125 ≤ ∑ i : Fin 2, (fun _ _ => (1 : ℝ)) i 0 ∧ ∀ k, -Z0 k 0 = 0 := by
   have he : ∀ i k s, -mx p2 Z0 i k s ≤ (fun _ _ => (1 : ℝ)) i s := by
     intro i k s
     fin_cases i <;> fin_cases k <;> fin_cases s <;>
@@ -89,7 +89,7 @@ The zero endowment profile `e i s = 0` violates the floor at
 conclusion fails: the aggregate of good `0` is `0 < 12 / 125`. -/
 theorem overshoot_NEGATIVE :
     ¬ (∀ i k s, -mx p2 Z0 i k s ≤ (fun _ _ => (0 : ℝ)) i s) ∧
-    ¬ (12 / 125 ≤ ∑ i, (fun _ _ => (0 : ℝ)) i 0 ∧ ∀ k, -Z0 k 0 = 0) := by
+    ¬ (12 / 125 ≤ ∑ i : Fin 2, (fun _ _ => (0 : ℝ)) i 0 ∧ ∀ k, -Z0 k 0 = 0) := by
   constructor
   · intro h
     have h1 := h 1 0 0
