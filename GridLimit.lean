@@ -120,12 +120,12 @@ not imported here; inside the module `grid_limit` uses
 theorem grid_limit_witness :
     Continuous (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ∧
     (∀ i : Fin 2, Continuous (fun y : Fin 2 → ℝ => y 0 + y 1)) ∧
-    (∀ i : Fin 2, TendstoLocallyUniformly (fun _ y : Fin 2 → ℝ => y 0 + y 1)
+    (∀ i : Fin 2, TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1)
       (fun y : Fin 2 → ℝ => y 0 + y 1) atTop) ∧
     (∀ i : Fin 2, ∀ n : ℕ, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0) ∧
     (∀ i : Fin 2, ∀ n : ℕ, ∀ y, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) y ≤ 0 →
-      (fun _ y : Fin 2 → ℝ => y 0 + y 1) n y ≤
-        (fun _ y : Fin 2 → ℝ => y 0 + y 1) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n)) ∧
+      (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n y ≤
+        (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n)) ∧
     (∀ n : ℕ, ∑ i : Fin 2, (fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n =
       (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n)) ∧
     (∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s) ∧
@@ -141,24 +141,24 @@ theorem grid_limit_witness :
   have hU : ∀ i : Fin 2, Continuous (fun y : Fin 2 → ℝ => y 0 + y 1) :=
     fun i => (continuous_apply 0).add (continuous_apply 1)
   have hconv : ∀ i : Fin 2,
-      TendstoLocallyUniformly (fun _ y : Fin 2 → ℝ => y 0 + y 1)
+      TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1)
         (fun y : Fin 2 → ℝ => y 0 + y 1) atTop :=
     fun i => TendstoUniformly.tendstoLocallyUniformly
-      (fun u hu => Filter.eventually_of_forall fun n y => refl_mem_uniformity hu)
+      (fun u hu => Filter.Eventually.of_forall fun n y => refl_mem_uniformity hu)
   have hb : ∀ i : Fin 2, ∀ n : ℕ,
       dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0 := by
     intro i n
     simp [dot]
   have hopt : ∀ i : Fin 2, ∀ n : ℕ, ∀ y, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) y ≤ 0 →
-      (fun _ y : Fin 2 → ℝ => y 0 + y 1) n y ≤
-        (fun _ y : Fin 2 → ℝ => y 0 + y 1) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) := by
+      (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n y ≤
+        (fun (_ : ℕ) (y : Fin 2 → ℝ) => y 0 + y 1) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) := by
     intro i n y hy
     simpa [dot, Fin.sum_univ_two] using hy
   have hsum : ∀ n : ℕ, ∑ i : Fin 2, (fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n =
       (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n) := by
     intro n
     funext s
-    simp [Fin.sum_univ_two]
+    simp
   have hp : ∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s := by
     intro s
     fin_cases s <;> norm_num
@@ -177,12 +177,12 @@ conclusion fails. -/
 theorem grid_limit_NEGATIVE :
     Continuous (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ∧
     (∀ i : Fin 2, Continuous (fun y : Fin 2 → ℝ => -(y 0 + y 1))) ∧
-    (∀ i : Fin 2, TendstoLocallyUniformly (fun _ y : Fin 2 → ℝ => -(y 0 + y 1))
+    (∀ i : Fin 2, TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1))
       (fun y : Fin 2 → ℝ => -(y 0 + y 1)) atTop) ∧
     (∀ i : Fin 2, ∀ n : ℕ, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0) ∧
     ¬ (∀ i : Fin 2, ∀ n : ℕ, ∀ y, dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) y ≤ 0 →
-      (fun _ y : Fin 2 → ℝ => -(y 0 + y 1)) n y ≤
-        (fun _ y : Fin 2 → ℝ => -(y 0 + y 1)) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n)) ∧
+      (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1)) n y ≤
+        (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1)) n ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n)) ∧
     (∀ n : ℕ, ∑ i : Fin 2, (fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n =
       (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n)) ∧
     (∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s) ∧
@@ -198,10 +198,10 @@ theorem grid_limit_NEGATIVE :
   have hU : ∀ i : Fin 2, Continuous (fun y : Fin 2 → ℝ => -(y 0 + y 1)) :=
     fun i => ((continuous_apply 0).add (continuous_apply 1)).neg
   have hconv : ∀ i : Fin 2,
-      TendstoLocallyUniformly (fun _ y : Fin 2 → ℝ => -(y 0 + y 1))
+      TendstoLocallyUniformly (fun (_ : ℕ) (y : Fin 2 → ℝ) => -(y 0 + y 1))
         (fun y : Fin 2 → ℝ => -(y 0 + y 1)) atTop :=
     fun i => TendstoUniformly.tendstoLocallyUniformly
-      (fun u hu => Filter.eventually_of_forall fun n y => refl_mem_uniformity hu)
+      (fun u hu => Filter.Eventually.of_forall fun n y => refl_mem_uniformity hu)
   have hb : ∀ i : Fin 2, ∀ n : ℕ,
       dot ((fun _ : ℕ => ![(1 : ℝ), 1]) n) ((fun (_ : Fin 2) (_ : ℕ) (_ : Fin 2) => (0 : ℝ)) i n) = 0 := by
     intro i n
@@ -210,7 +210,7 @@ theorem grid_limit_NEGATIVE :
       (fun (_ : Fin 2 → ℝ) (_ : Fin 2) => (0 : ℝ)) ((fun _ : ℕ => ![(1 : ℝ), 1]) n) := by
     intro n
     funext s
-    simp [Fin.sum_univ_two]
+    simp
   have hp : ∀ s : Fin 2, 0 < ![(1 : ℝ), 1] s := by
     intro s
     fin_cases s <;> norm_num
